@@ -1,0 +1,90 @@
+[
+  {
+    "id": "gm_micro",
+    "nombre": "GM Micro",
+    "version": "1.0.0",
+    "descripcion": {
+      "es": "Simulador de micrófono: patrón polar, ángulo y distancia (proximidad, fuera de eje y nivel 1/r)",
+      "en": "Microphone simulator: polar pattern, angle and distance (proximity, off-axis and 1/r level)"
+    },
+    "semanas": [
+      4,
+      5
+    ],
+    "archivos": {
+      "wclap": "gm_micro.wclap.tar.gz",
+      "vst3": "gm_micro_vst3_mac.zip",
+      "au": "gm_micro_au_mac.zip"
+    }
+  },
+  {
+    "id": "gm_fase",
+    "nombre": "GM Fase",
+    "version": "1.0.0",
+    "descripcion": {
+      "es": "Alineación de fase: retraso en ms y muestras, inversión de polaridad y medidor de correlación",
+      "en": "Phase alignment: delay in ms and samples, polarity invert and correlation meter"
+    },
+    "semanas": [
+      6,
+      11
+    ],
+    "archivos": {
+      "wclap": "gm_fase.wclap.tar.gz",
+      "vst3": "gm_fase_vst3_mac.zip",
+      "au": "gm_fase_au_mac.zip"
+    }
+  },
+  {
+    "id": "gm_canal",
+    "nombre": "GM Canal",
+    "version": "1.0.0",
+    "descripcion": {
+      "es": "Banda de canal: pasa altos, puerta, EQ de 3 bandas y compresor con medidor de reducción",
+      "en": "Channel strip: high-pass, gate, 3-band EQ and compressor with gain-reduction meter"
+    },
+    "semanas": [
+      12
+    ],
+    "archivos": {
+      "wclap": "gm_canal.wclap.tar.gz",
+      "vst3": "gm_canal_vst3_mac.zip",
+      "au": "gm_canal_au_mac.zip"
+    }
+  },
+  {
+    "id": "gm_espacio",
+    "nombre": "GM Espacio",
+    "version": "1.0.0",
+    "descripcion": {
+      "es": "Retardo sincronizable al tempo y reverb FDN de 8 líneas con predelay",
+      "en": "Tempo-synced delay and 8-line FDN reverb with pre-delay"
+    },
+    "semanas": [
+      13
+    ],
+    "archivos": {
+      "wclap": "gm_espacio.wclap.tar.gz",
+      "vst3": "gm_espacio_vst3_mac.zip",
+      "au": "gm_espacio_au_mac.zip"
+    }
+  },
+  {
+    "id": "gm_medidor",
+    "nombre": "GM Medidor",
+    "version": "1.0.0",
+    "descripcion": {
+      "es": "Medidor de sonoridad EBU R 128: LUFS momentáneo, corto e integrado, LRA, pico real y correlación",
+      "en": "EBU R 128 loudness meter: momentary, short-term and integrated LUFS, LRA, true peak and correlation"
+    },
+    "semanas": [
+      3,
+      14
+    ],
+    "archivos": {
+      "wclap": "gm_medidor.wclap.tar.gz",
+      "vst3": "gm_medidor_vst3_mac.zip",
+      "au": "gm_medidor_au_mac.zip"
+    }
+  }
+]

@@ -1,0 +1,664 @@
+{
+ "fecha": "2026-12-02T20:04:42.716Z",
+ "total": 73,
+ "fallos": 0,
+ "pruebas": [
+  {
+   "grupo": "sonoridad",
+   "nombre": "ponderacion_k_48k",
+   "que": "Los filtros K derivados por transformación bilineal reproducen los coeficientes publicados para 48 kHz y su ganancia en 997 Hz es +0,691 dB",
+   "referencia": "ITU-R BS.1770-5, tablas 1 y 2, y la constante −0,691 de la fórmula de sonoridad",
+   "porque": "La ponderación K imita cómo oímos; es la base de todos los medidores LUFS de las plataformas de streaming",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ebu3341_caso1",
+   "que": "Un seno de 1 kHz a −23 dBFS en los dos canales mide −23,0 LUFS integrados, de corto plazo y momentáneos",
+   "referencia": "EBU Tech 3341, caso 1: −23,0 ±0,1 LUFS",
+   "porque": "−23 LUFS es la referencia de EBU R128: si el medidor no da esto, ningún número que muestre es confiable",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ebu3341_caso2",
+   "que": "El mismo seno a −33 dBFS mide −33,0 LUFS, y a −20 dBFS, −20,0 LUFS (10 dB de señal = 10 LU)",
+   "referencia": "EBU Tech 3341, caso 2 (−33,0 ±0,1); linealidad de la escala en dB",
+   "porque": "Comprueba que subir 3 dB en la mezcla sube 3 LU en el medidor",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ebu3341_caso3_puerta_relativa",
+   "que": "10 s a −36, 60 s a −23 y 10 s a −36 dBFS dan −23,0 LUFS: la puerta relativa descarta los tramos suaves",
+   "referencia": "EBU Tech 3341, caso 3; BS.1770-5: puerta relativa 10 LU por debajo",
+   "porque": "Las intros y finales suaves no bajan la sonoridad del tema completo",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ebu3341_caso4_puerta_absoluta",
+   "que": "−72, −36, −23, −36 y −72 dBFS (10, 10, 60, 10, 10 s) dan −23,0 LUFS: la puerta absoluta de −70 LUFS ignora lo casi inaudible",
+   "referencia": "EBU Tech 3341, caso 4",
+   "porque": "El ruido de fondo y los silencios no cuentan",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ebu3341_caso5",
+   "que": "20 s a −26, 20,1 s a −20 y 20 s a −26 dBFS dan −23,0 LUFS (promedio de energía, no de dB)",
+   "referencia": "EBU Tech 3341, caso 5",
+   "porque": "Un tramo fuerte pesa más que uno suave de la misma duración",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "un_canal_a_0dbfs",
+   "que": "Un seno de 997 Hz a 0 dBFS solo en el canal izquierdo mide −3,01 LUFS",
+   "referencia": "ITU-R BS.1770-5: seno de 1 kHz a 0 dBFS en un canal → −3,01 LKFS",
+   "porque": "Una pista a un lado pesa la mitad de energía que en los dos",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "caso1_a_44100",
+   "que": "El caso 1 de EBU también da −23,0 LUFS a 44,1 kHz",
+   "referencia": "EBU Tech 3341 con los filtros derivados para 44,1 kHz",
+   "porque": "Casi todo lo que se exporta para streaming está a 44,1 kHz",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "silencio_y_rms",
+   "que": "El silencio mide «sin señal» (−∞, null en JSON); un seno de 0 dBFS tiene RMS −3,01 dB y uno de 0,5 de pico, −9,03 dB",
+   "referencia": "Puerta absoluta; RMS de un seno = pico/√2",
+   "porque": "El medidor no debe mostrar números absurdos con una pista muda",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "pico_real",
+   "nombre": "entre_muestras",
+   "que": "Un seno de fs/4 con fase de 45° tiene pico de muestra −3,01 dBFS pero pico real 0 dBTP (±0,1)",
+   "referencia": "ITU-R BS.1770-5, anexo 2 (sobremuestreo ×4): las muestras valen ±0,7071 y la onda pasa por ±1 entre ellas",
+   "porque": "Un máster puede no recortar en las muestras y aun así distorsionar al convertirse o al pasar a MP3/AAC",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "pico_real",
+   "nombre": "nunca_menor_que_el_de_muestra",
+   "que": "En 20 señales de ruido y música el pico real es siempre ≥ el pico de muestra; en un seno grave (100 Hz) son iguales (±0,01 dB)",
+   "referencia": "La fase 0 del interpolador reproduce las muestras; en señales lentas no hay picos entre muestras",
+   "porque": "Muestra cuándo importa el pico real: en señales con mucho contenido agudo",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "alinear",
+   "nombre": "ruido_desfase_exacto",
+   "que": "Ruido blanco retrasado 480 muestras (10 ms) se alinea exactamente: desfase +480, 10 ms, correlación > 0,99",
+   "referencia": "Correlación cruzada normalizada r(k) = Σ a[n]·b[n+k] / √(Σa²·Σb²) por FFT; el máximo está en el retraso verdadero",
+   "porque": "Stems grabados por separado en sesiones remotas llegan corridos: hay que alinearlos antes de mezclar",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "alinear",
+   "nombre": "adelantado_negativo",
+   "que": "Si el segundo audio va 1234 muestras ANTES que el primero, el desfase es −1234",
+   "referencia": "Convención: desfase > 0 = el segundo llega tarde; < 0 = llega antes",
+   "porque": "Indica hacia qué lado mover el stem en la DAW",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "alinear",
+   "nombre": "musica_con_ruido",
+   "que": "Una señal musical (batería y bajo al azar) retrasada 3317 muestras se recupera exacta, también con ruido añadido a −10 dB",
+   "referencia": "Correlación cruzada: el pico verdadero domina aunque el ritmo se repita, si la señal no es estrictamente periódica",
+   "porque": "Los stems reales tienen ruido de sala y diferencias de toma",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "alinear",
+   "nombre": "polaridad_invertida",
+   "que": "Si el segundo audio está invertido de polaridad y retrasado 100 muestras, se encuentra el desfase y la correlación es negativa (< −0,99)",
+   "referencia": "Se busca el máximo de |r(k)|; el signo indica la polaridad",
+   "porque": "Un micrófono con el cable o el preamplificador invertido cancela graves al sumar: hay que detectarlo",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "alinear",
+   "nombre": "ventana_y_errores",
+   "que": "La ventana es ±2 s (96 000 muestras a 48 kHz); frecuencias distintas o un audio en silencio dan error",
+   "referencia": "Contrato de medir.alinear: ventana máxima ±2 s",
+   "porque": "Un desfase mayor de 2 s ya no es latencia sino un error de edición",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "alinear",
+   "nombre": "corregir_deja_cero",
+   "que": "Después de desplazar el segundo audio el desfase encontrado, volver a alinear da 0",
+   "referencia": "desplazar(b, d) adelanta b d muestras",
+   "porque": "La herramienta «alinear» corrige el stem y lo verifica",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "normalizar",
+   "nombre": "subir_a_menos_14",
+   "que": "Un audio a ≈ −30 LUFS se lleva a −14 LUFS (±0,1 LU) con el pico real por debajo de −1 dBTP",
+   "referencia": "Objetivo de sonoridad de Spotify/YouTube (−14 LUFS) y techo recomendado de −1 dBTP (AES TD1004)",
+   "porque": "Es lo que se pide en la semana 15 antes de publicar: sonoridad pareja sin distorsión en el códec",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "normalizar",
+   "nombre": "limitador_a_menos_9",
+   "que": "Una batería llevada a −9 LUFS necesita el limitador: llega a −9 ±0,1 LUFS, pico real ≤ −1 dBTP y informa cuánto limitó",
+   "referencia": "Limitador de pico real sin latencia (mínimo y media en ±1,5 ms, recuperación de 50 ms) e iteración de la ganancia",
+   "porque": "Muestra el costo de la «guerra de la sonoridad»: para sonar más fuerte hay que aplastar los picos",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "normalizar",
+   "nombre": "bajar_sin_limitar",
+   "que": "Bajar un audio fuerte a −23 LUFS no usa el limitador y la ganancia es la diferencia exacta (±0,05 dB) que lleva al objetivo (±0,05 LU)",
+   "referencia": "Normalización estática: g = objetivo − medido",
+   "porque": "Para radio y TV (EBU R128) se baja la sonoridad: solo cambia el volumen",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "normalizar",
+   "nombre": "estereo_conserva_balance",
+   "que": "Normalizar un audio estéreo sin limitar conserva la relación entre canales (diferencia de RMS igual ±0,01 dB)",
+   "referencia": "Se aplica la misma ganancia a los dos canales (enlace estéreo)",
+   "porque": "Normalizar no debe mover la imagen estéreo",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "normalizar",
+   "nombre": "errores",
+   "que": "Un audio en silencio, un objetivo de +3 LUFS o un techo de +1 dBTP dan error",
+   "referencia": "Contrato de medir.normalizar: objetivo entre −60 y 0 LUFS, techo entre −20 y 0 dBTP",
+   "porque": "Evita pedir ganancias infinitas o picos por encima de 0 dBFS",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "microfono",
+   "nombre": "cardioide_90_y_180",
+   "que": "El cardioide atenúa −6,02 dB a 90° y tiene un nulo a 180°",
+   "referencia": "g(θ) = 0,5 + 0,5·cos θ: g(90°) = 0,5 → 20·log10 0,5 = −6,02 dB; g(180°) = 0",
+   "porque": "Por eso el cardioide es el micro de estudio por defecto: rechaza lo que tiene detrás (monitores, batería)",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "microfono",
+   "nombre": "hipercardioide_nulo_110",
+   "que": "El hipercardioide tiene su nulo cerca de 110° (109,47°) y un lóbulo trasero invertido de −6 dB a 180°",
+   "referencia": "θ₀ = arccos(−A/B) = arccos(−0,25/0,75) = 109,47°; g(180°) = 0,25 − 0,75 = −0,5",
+   "porque": "Al colocar un híper hay que apuntar su nulo (no su parte trasera) a la fuente que se quiere rechazar",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "microfono",
+   "nombre": "figura8_nulo_90",
+   "que": "La figura 8 tiene nulos a 90° y 270° y su lóbulo trasero tiene la misma sensibilidad con polaridad invertida",
+   "referencia": "g(θ) = cos θ",
+   "porque": "En la técnica Blumlein y en M/S el nulo lateral de la figura 8 es lo que hace funcionar la imagen estéreo",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "microfono",
+   "nombre": "omni_sin_direccion_en_medios",
+   "que": "El omni da 0 dB en todos los ángulos a 1 kHz, pero a 16 kHz atenúa por detrás (directividad por frecuencia)",
+   "referencia": "Modelo documentado en microfono.hpp: por encima de 5 kHz el patrón se multiplica por (1 − k) + k·(1 + cos θ)/2",
+   "porque": "Un omni «real» se vuelve direccional en los agudos: apuntarlo sigue importando para el brillo",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "microfono",
+   "nombre": "factor_de_directividad",
+   "que": "Factor de directividad: omni 1, cardioide 3, hipercardioide 4, figura 8 3 (índice 0; 4,77; 6,02; 4,77 dB)",
+   "referencia": "Q = 1 / (A² + B²/3) para primer orden (Olson; Eargle, «The Microphone Book»), integrado numéricamente",
+   "porque": "Q dice cuánta reverberación capta el micro: un híper capta 1/4 de la energía difusa que un omni",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "microfono",
+   "nombre": "proximidad_crece_al_acercar",
+   "que": "El realce de graves del cardioide a 100 Hz crece al acercarlo: 1 m < 30 cm < 10 cm < 5 cm (≈ 14,9 dB a 5 cm)",
+   "referencia": "Onda esférica sobre el gradiente: realce = 10·log10(1 + (B·c/(2π·f·r))²)",
+   "porque": "El efecto de proximidad engorda la voz al acercarse; hay que compensarlo con el pasa altos o la distancia",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "microfono",
+   "nombre": "omni_sin_proximidad",
+   "que": "Un omni no tiene efecto de proximidad a ninguna distancia",
+   "referencia": "Es un transductor de presión (B = 0): no responde al gradiente",
+   "porque": "Por eso el omni es la elección cuando hay que estar muy cerca sin inflar los graves",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "microfono",
+   "nombre": "ley_inversa_del_cuadrado",
+   "que": "Doblar la distancia baja el nivel 6,02 dB; multiplicarla por 10, 20 dB",
+   "referencia": "Campo libre: la presión cae como 1/r → 20·log10(1/2) = −6,02 dB",
+   "porque": "Es la herramienta más simple para equilibrar: acercar o alejar el micro antes de tocar la ganancia",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "microfono",
+   "nombre": "simulador_nivel_y_polaridad",
+   "que": "El SimuladorMicro (plugin GM Micro) aplica −6 dB al cardioide a 90°, −6 dB al doblar la distancia e invierte la polaridad en el lóbulo trasero de la figura 8",
+   "referencia": "nivel = |g(θ)|·d_ref/d; signo de g(θ)",
+   "porque": "El plugin del curso debe sonar igual que el laboratorio de la web",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sala",
+   "nombre": "sabine_sala_conocida",
+   "que": "Una sala de 8 × 10 × 3 m (240 m³, 268 m²) con α = 0,2 en todas las superficies tiene RT60 de Sabine 0,721 s y de Eyring 0,646 s",
+   "referencia": "Sabine: 0,161 · 240 / (268 · 0,2) = 0,7209 s; Eyring: 0,161 · 240 / (−268 · ln 0,8) = 0,6460 s (cálculo a mano)",
+   "porque": "El RT60 es el número con que se decide cuánto tratamiento acústico necesita una sala de grabación",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "sala",
+   "nombre": "materiales_por_banda",
+   "que": "Con alfombra en el piso el RT60 de 4 kHz es menor que el de 125 Hz; con trampas de graves en las paredes baja el de 125 Hz",
+   "referencia": "Tabla de materiales (Everest y Pohlmann, Master Handbook of Acoustics): la alfombra absorbe agudos (0,65 a 4 kHz) y casi nada de graves (0,02)",
+   "porque": "Tratar solo con espuma o alfombra deja la sala «oscura»: los graves siguen sonando",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sala",
+   "nombre": "primer_modo_axial",
+   "que": "En una sala de 5 m de largo el primer modo es axial a c/(2L) = 34,3 Hz, con índices [1, 0, 0]",
+   "referencia": "Rayleigh: f = (c/2)·√((i/L)² + (j/W)² + (k/H)²), c = 343 m/s",
+   "porque": "Los modos axiales graves son las «notas» que la sala refuerza o cancela: deciden dónde poner el micro y la escucha",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sala",
+   "nombre": "schroeder_y_distancia_critica",
+   "que": "Frecuencia de Schroeder = 2000·√(T/V) y distancia crítica = 0,057·√(V/T) para la sala de 240 m³ con T = 0,721 s",
+   "referencia": "Schroeder (1962); distancia crítica con Q = 1 (Everest y Pohlmann)",
+   "porque": "Por debajo de Schroeder se trata con trampas de graves; más allá de la distancia crítica el micro capta más sala que fuente",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "estudio",
+   "nombre": "directo_y_eje",
+   "que": "Micro a 1 m apuntando a la fuente: distancia 1 m, ángulo fuera de eje 0°, nivel directo 0 dB; girado 90°, −6,02 dB",
+   "referencia": "Geometría 3D y patrón cardioide g(90°) = 0,5",
+   "porque": "El laboratorio «estudio» corrige la distancia y el eje con estos números",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "estudio",
+   "nombre": "fuentes_imagen_orden_1_y_2",
+   "que": "Hay 6 reflexiones de orden 1 y 18 de orden 2; la del piso recorre √(1² + 3²) = 3,162 m y llega 6,30 ms después del directo",
+   "referencia": "Método de las imágenes (Allen y Berkley, 1979): imagen del piso en z = −1,5 m; (3,162 − 1)/343 = 6,30 ms",
+   "porque": "Las primeras reflexiones (piso, mesa, paredes) colorean la toma: el peine que producen se oye como «sonido de cuarto»",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "estudio",
+   "nombre": "distancia_critica",
+   "que": "En la distancia crítica el directo y el reverberante se igualan (directo_reverb_db = 0); al doble de distancia, −6 dB",
+   "referencia": "Teoría estadística: D/R = 10·log10(g²·Q_m·R / (16π·d²)), d_c = √(Q_m·R/(16π))",
+   "porque": "Más allá de la distancia crítica acercar el micro es la única forma de ganar claridad",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "estudio",
+   "nombre": "fuga_y_rechazo",
+   "que": "Una batería detrás del cardioide (a 180°) y a la misma distancia que la voz queda ≥ 40 dB por debajo; delante, 0 dB",
+   "referencia": "fuga = nivel de fuente2 − nivel de la principal, con g(180°) = 0 en el cardioide ideal (acotado a −200 dB)",
+   "porque": "Orientar el nulo hacia la fuente que no se quiere es la primera defensa contra la fuga",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "fase",
+   "nombre": "primera_cancelacion",
+   "que": "Con 1 ms de diferencia entre micros la primera cancelación está en 1/(2·Δt) = 500 Hz y las siguientes en 1500, 2500… Hz",
+   "referencia": "Suma de una señal y su copia retrasada: |1 + e^(−j2πfτ)| = 0 en f = (2k + 1)/(2τ)",
+   "porque": "El filtro peine es el sonido «hueco» de dos micros mal colocados",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "fase",
+   "nombre": "regla_3a1",
+   "que": "Con el segundo micro a 3 veces la distancia, su nivel queda −9,54 dB y el peine no pasa de +2,5/−3,5 dB",
+   "referencia": "20·log10(1/3) = −9,54 dB; |H| entre 1 − 1/3 y 1 + 1/3",
+   "porque": "La regla 3:1 es la forma práctica de grabar varias fuentes con varios micros sin peine audible",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "fase",
+   "nombre": "alinear_y_correlacion",
+   "que": "Ajustar el retraso exacto deja 0 ms residual y correlación 1; invertir la polaridad alineada da −1; con 5 ms residuales la correlación es baja",
+   "referencia": "ρ = p · media log-frecuencial de cos(2π f τ) para ruido rosa 20 Hz–20 kHz",
+   "porque": "Alinear y revisar la polaridad del bombo dentro/fuera o caja arriba/abajo es rutina de mezcla",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "fase",
+   "nombre": "render_peine_audible",
+   "que": "En fase.render con ruido rosa y Δt = 1 ms, la suma (canal R) pierde energía en 500 Hz y la gana en 1 kHz respecto del micro 1",
+   "referencia": "Filtro peine: valle en 1/(2τ), cresta en 1/τ; medido con filtros de banda RBJ (Q 8)",
+   "porque": "Lo que se dibuja en el laboratorio es lo que se oye",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "cadena",
+   "nombre": "escalera_a_mano",
+   "que": "94 dB SPL (1,0024 Pa) en un micro de 10 mV/Pa dan −37,76 dBu; con 40 dB de preamplificador, +2,24 dBu = −19,76 dBFS (+4 dBu ↔ −18 dBFS)",
+   "referencia": "Suma a mano: p = 20 µPa·10^(94/20); 20·log10(0,01·p / 0,7746) = −37,76 dBu; −37,76 + 40 − 4 − 18 = −19,76 dBFS",
+   "porque": "Saber pasar de dB SPL a dBu y a dBFS es ajustar la ganancia sabiendo lo que se hace, no a ojo",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "cadena",
+   "nombre": "recorte_y_ruido",
+   "que": "Con 49 dB de ganancia recorta el conversor y con 60 dB ya el preamplificador (+24 dBu); con 10 dB el piso del preamplificador queda bajo el de cuantización de 16 bits y manda la cuantización",
+   "referencia": "Pico > 0 dBFS = recorte; piso = suma de potencias de EIN + ganancia y del ruido de N bits (6,02·N + 1,76)",
+   "porque": "Mucha ganancia recorta, poca ganancia acerca la señal al ruido: hay un punto justo (−18 dBFS de nivel medio)",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "digital",
+   "nombre": "snr_teorico",
+   "que": "SNR teórico de un seno a plena escala: 16 bits 98,09 dB, 24 bits 146,26 dB (6,02·N + 1,76); con dither TPDF 4,77 dB menos",
+   "referencia": "Bennett (1948): ruido de cuantización uniforme Δ²/12; TPDF suma la varianza de dos uniformes",
+   "porque": "Los bits no cambian «la calidad» sino el piso de ruido: 24 bits dan margen para grabar a −18 dBFS sin miedo",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "digital",
+   "nombre": "snr_medido_8_bits",
+   "que": "Un seno de 997 Hz a 0 dBFS cuantizado a 8 bits sin dither tiene SNR medido de 49,9 dB (±1,5 dB del teórico)",
+   "referencia": "6,02·8 + 1,76 = 49,93 dB",
+   "porque": "Lo que dice la fórmula se puede oír y medir en el laboratorio «digital»",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "digital",
+   "nombre": "plegado_30k_a_44k1",
+   "que": "Una señal de 30 kHz muestreada a 44,1 kHz se pliega a 14,1 kHz; renderizada, su frecuencia medida por cruces por cero es 14,1 kHz (±50 Hz)",
+   "referencia": "f_alias = |f − fs·redondear(f/fs)| = |30 000 − 44 100| = 14 100 Hz",
+   "porque": "Sin filtro antialias, lo que está por encima de Nyquist no desaparece: vuelve como un tono falso dentro de la banda",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "digital",
+   "nombre": "dither_quita_distorsion",
+   "que": "Un seno de 1 kHz a −40 dBFS cuantizado a 8 bits: sin dither el error se repite con la señal (correlación alta con su tercer armónico); con TPDF el error es ruido",
+   "referencia": "Vanderkooy y Lipshitz (1984): el dither TPDF hace el error independiente de la señal",
+   "porque": "El dither cambia distorsión por ruido suave: por eso se aplica al bajar de 24 a 16 bits al masterizar",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "latencia",
+   "nombre": "buffer_256_a_48k",
+   "que": "Un búfer de 256 muestras a 48 kHz tarda 5,33 ms; la ida y vuelta por USB suma 2 búferes + conversores + controlador = 13,17 ms",
+   "referencia": "B / fs = 256 / 48 000 s; 0,5 + 5,333 + 5,333 + 0,5 + 1,5 ms (valores típicos de latencia.hpp)",
+   "porque": "Bajar el búfer al grabar y subirlo al mezclar es la decisión de latencia más frecuente en openDAW",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "latencia",
+   "nombre": "monitoreo_y_bluetooth",
+   "que": "Con monitoreo directo la latencia es 0,1 ms (excelente); con auriculares Bluetooth pasa de 100 ms (inutilizable); con la tarjeta interna no hay monitoreo directo",
+   "referencia": "Monitoreo directo por hardware; Bluetooth ≈ 150 ms; veredicto ≤ 10 / 25 / 100 ms",
+   "porque": "Grabar con auriculares Bluetooth o sin monitoreo directo es la causa más común de tomas fuera de tiempo",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "efectos",
+   "nombre": "tempo_negra_120",
+   "que": "A 120 bpm una negra dura 500 ms, una corchea 250, una corchea con puntillo 375 y una negra de tresillo 333,3",
+   "referencia": "negra = 60 000 / bpm; puntillo ×1,5; tresillo ×2/3",
+   "porque": "Los retardos sincronizados al tempo se sienten «dentro» de la canción",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "cadena",
+   "nombre": "render_recorte_real",
+   "que": "cadena.render con 40 dB no recorta y su RMS medido es el teórico (±0,5 dB); con 60 dB recorta de verdad en el preamplificador y el pico queda en +2 dBFS… limitado a 0 dBFS por el conversor",
+   "referencia": "Recorte duro en +24 dBu (= +2 dBFS en la escala +4 dBu ↔ −18 dBFS) y en 0 dBFS; ruido blanco al nivel del piso calculado",
+   "porque": "Oír el recorte es la mejor forma de entender por qué se deja margen al ajustar la ganancia",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "dsp",
+   "nombre": "biquad_campana_en_el_centro",
+   "que": "Una campana RBJ de +6 dB en 1 kHz da +6,000 dB en 1 kHz (respuesta y medida con un seno); −4 dB en 300 Hz da −4,000",
+   "referencia": "Audio EQ Cookbook (R. Bristow-Johnson): la ganancia de pico en f0 es exactamente «db»",
+   "porque": "La EQ del plugin GM Canal debe hacer exactamente lo que dice su perilla",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "dsp",
+   "nombre": "biquad_pasa_altos_y_estantes",
+   "que": "Pasa altos Butterworth (Q 0,707) a 100 Hz: −3,01 dB en 100 Hz y −24 dB una octava… dos octavas abajo (12 dB/oct); estante bajo +6 dB: +6 dB en 20 Hz y 0 en 10 kHz",
+   "referencia": "Respuesta de los biquads RBJ evaluada en e^(jω)",
+   "porque": "El pasa altos de 80–100 Hz es el primer movimiento en casi todas las pistas",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "dsp",
+   "nombre": "compresor_relacion_estatica",
+   "que": "Umbral −20 dB, relación 4:1, rodilla dura: una entrada estable de −10 dB sale a −17,5 dB (curva y señal); debajo del umbral no cambia",
+   "referencia": "y = T + (x − T)/R = −20 + 10/4 = −17,5 dB",
+   "porque": "Entender la relación es saber cuánto «aplasta» el compresor: 4:1 deja pasar 1 dB por cada 4 sobre el umbral",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "dsp",
+   "nombre": "limitador_pico_real",
+   "que": "El limitador a −1 dBTP deja la mezcla (llevada a +6 dB sobre su pico) con pico real ≤ −1 dBTP medido con el medidor BS.1770, y su latencia es 12 + 72 muestras",
+   "referencia": "Interpolador ×4 de BS.1770 anexo 2 en la detección; anticipación de 1,5 ms; margen 0,15 dB",
+   "porque": "El techo de −1 dBTP evita la distorsión al convertir a MP3/AAC en las plataformas",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "dsp",
+   "nombre": "puerta_cierra_el_silencio",
+   "que": "Una puerta con umbral −40 dB deja pasar un tono de −20 dB y baja 60 dB el ruido de −60 dB entre notas",
+   "referencia": "Puerta con rango 60 dB, mantener 20 ms, liberación 50 ms",
+   "porque": "La puerta limpia la fuga entre golpes del tom o del bombo",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "dsp",
+   "nombre": "retardo_y_alineador",
+   "que": "El retardo de 375 ms pone el primer eco en la muestra 18 000; el alineador retrasa 1 ms (48 muestras) e invierte la polaridad",
+   "referencia": "ms·fs/1000 muestras",
+   "porque": "GM Espacio y GM Fase hacen exactamente lo que marcan",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "dsp",
+   "nombre": "reverb_rt60",
+   "que": "La reverb FDN ajustada a 1,5 s decae 60 dB en 1,5 s (±20 %), medido por integración inversa de Schroeder entre −5 y −35 dB (T30)",
+   "referencia": "Ganancia por línea g = 10^(−3·d/(fs·RT60)) (Jot y Chaigne, 1991); ISO 3382 (T30)",
+   "porque": "El «decaimiento» de GM Espacio es un RT60 de verdad: el mismo número que en el laboratorio de la sala",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "lra_ebu3342",
+   "que": "LRA de los casos de EBU Tech 3342: 20 s a −20 y 20 s a −30 LUFS → 10 LU; −20/−15 → 5 LU; −40/−20 → 20 LU (±1 LU)",
+   "referencia": "EBU Tech 3342 (2016), casos 1–3; percentiles 10 y 95 de la sonoridad de corto plazo con puertas −70 LUFS / −20 LU",
+   "porque": "El LRA dice cuánta dinámica conserva la mezcla: un máster «aplastado» tiene LRA de 3–4 LU",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "plr_y_momentaneo",
+   "que": "Un seno de 1 kHz a −20 dBFS en estéreo mide −20 LUFS (momentáneo máx. −20) y PLR de 20 dB (pico real 0 dB − (−20))… con −20 dBFS de pico: PLR ≈ −20 − (−20) + 0",
+   "referencia": "PLR = pico real − integrado; para un seno estéreo, integrado = nivel de pico (calibración de BS.1770)",
+   "porque": "El PLR (y el LRA) cuentan cuánto margen dinámico queda tras masterizar",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "correlacion_estereo",
+   "que": "Correlación: L = R → +1 (mono 0 dB); L = −R → −1 (desaparece en mono); dos ruidos independientes → ≈ 0 (mono −3 dB)",
+   "referencia": "r = ΣLR / √(ΣL²·ΣR²); mono_db = nivel de (L+R)/2 respecto de la media de L y R",
+   "porque": "El medidor de correlación de GM Medidor avisa de problemas de fase antes de que alguien escuche en mono",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "alinear",
+   "nombre": "polaridad_en_alinear",
+   "que": "medir.alinear informa polaridad −1 cuando el segundo audio está invertido y +1 cuando no",
+   "referencia": "Signo de la correlación en el desfase de mayor |r|",
+   "porque": "Al alinear micros de batería hay que saber si además de moverlos hay que invertirlos",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "edicion",
+   "nombre": "comp_sin_clics_con_fundidos",
+   "que": "El mismo comp de tres tomas con cortes secos tiene clics en los cortes; con fundidos de 10 ms (lineal o potencia) no tiene ninguno",
+   "referencia": "Detector de clics por segunda diferencia (> 6 veces su valor eficaz local); un fundido cruzado no deja saltos",
+   "porque": "Cortar sin fundido deja chasquidos audibles: es el error de edición más común",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "edicion",
+   "nombre": "siempre_hay_comp_sin_errores",
+   "que": "En 20 semillas, cada nota está limpia en la toma (j mod n), y el comp que la usa nota por nota no deja errores ni clics (con fundidos de 10 ms y cruces)",
+   "referencia": "Construcción de edicion.hpp: los errores de la toma k nunca caen en notas j con j mod n = k",
+   "porque": "El ejercicio de comping siempre tiene solución; el criterio «edicion_sin_errores» es alcanzable",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "edicion",
+   "nombre": "detector_ve_el_clic_sembrado",
+   "que": "Una toma con un error «clic» lo muestra el detector en su instante (±5 ms)",
+   "referencia": "Salto de +0,45/−0,3 en dos muestras: segunda diferencia ≫ su valor local",
+   "porque": "El detector que corrige al estudiante también encuentra los chasquidos de la grabación",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "fuentes",
+   "nombre": "determinismo_por_semilla",
+   "que": "La misma semilla da el mismo audio bit a bit (huella FNV-1a igual) y otra semilla da otro audio, en todos los instrumentos",
+   "referencia": "PCG32 (O'Neill, 2014) y matemática propia de base.hpp; huella de 64 bits de las muestras",
+   "porque": "Los ejercicios, la web, los videos y la paridad con WebAssembly dependen de que el núcleo sea reproducible",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "fuentes",
+   "nombre": "afinacion_y_niveles",
+   "que": "El seno de prueba es 1 kHz a −6 dBFS; el bajo de la canción empieza en La1 (55 Hz ±1 Hz); las pistas tienen el pico fijado",
+   "referencia": "Karplus-Strong con retardo fraccionario: f = fs / (N + ½); período por autocorrelación",
+   "porque": "Las pistas de práctica deben estar afinadas y con niveles de toma razonables",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "api",
+   "nombre": "todas_las_operaciones_responden",
+   "que": "Cada operación de la lista «ops» responde {\"ok\":true} con una petición mínima (las de audio con un audio en la bandeja)",
+   "referencia": "Puerta única gm::llamar(json) → json, la misma que usan la CLI, el wasm y la web",
+   "porque": "La web, los videos y los laboratorios llaman al núcleo solo por esta puerta: si una operación falla, falla un laboratorio",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "api",
+   "nombre": "forma_params_de_las_escenas",
+   "que": "{\"op\":\"microfono.polar\",\"params\":{\"patron\":\"figura8\"}} es lo mismo que {\"op\":\"microfono.polar\",\"patron\":\"figura8\"}, y «segundos», «semilla» y «bpm» extra no dan error",
+   "referencia": "llamar() copia los miembros de «params» a la raíz si no existen",
+   "porque": "Las escenas de la web (SonidoEscena) mandan {op, params}: el núcleo acepta las dos formas",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "api",
+   "nombre": "errores_claros",
+   "que": "JSON inválido, operación desconocida, patrón inexistente, distancia negativa y medir sin audio responden {\"ok\":false} con «error» y «error_en»",
+   "referencia": "Contrato de api_json.hpp: los errores nunca abortan; siempre devuelven texto en español y en inglés",
+   "porque": "Un error explicado ayuda a quien escribe un laboratorio nuevo",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "api",
+   "nombre": "audio_con_huella_reproducible",
+   "que": "Dos llamadas iguales a sintesis.fuente devuelven el mismo audio (misma «huella» en audio.huella) y con frecuencia 48 000 en la raíz",
+   "referencia": "Huella FNV-1a de 64 bits de las muestras",
+   "porque": "La paridad con WebAssembly compara estas huellas",
+   "ok": true,
+   "comprobaciones": 2
+  }
+ ]
+}

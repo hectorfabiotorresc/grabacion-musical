@@ -1,0 +1,970 @@
+{
+ "fecha": "2026-12-02T20:23:34.705Z",
+ "total": 107,
+ "fallos": 1,
+ "pruebas": [
+  {
+   "archivo": "pruebas/cobertura.test.ts",
+   "titulo_es": "cada criterio del catálogo tiene descripción con sus números y laboratorio",
+   "titulo_en": "Every catalogue criterion has a description with its numbers and a lab",
+   "referencia": "CRITERIOS de tipos.ts y verificacion/labs_criterio.ts; PLAN.md («cada criterio tiene su verificador con prueba») || CRITERIOS in tipos.ts and labs_criterio.ts",
+   "es": "Recorre los 40 criterios del catálogo con un ejemplo de cada uno: todos tienen texto bilingüe en el catálogo, una descripción concreta (describirCriterio) que no se queda en el nombre técnico, y un laboratorio asignado (o «cualquiera» si es pregunta). Es lo que lee el estudiante en «Comprobar» y en «Cómo se verifica».",
+   "en": "Goes through the 40 catalogue criteria with one example each: all have bilingual catalogue text, a concrete description (describirCriterio) that goes beyond the technical name, and an assigned lab (or “any” for questions). It's what the student reads in “Check” and “How it's verified”.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/cobertura.test.ts",
+   "titulo_es": "ningún criterio responde «sin verificador»",
+   "titulo_en": "No criterion answers “no checker”",
+   "referencia": "verificacion/criterios.ts (propios) y criterios_a.ts (labs A) || criterios.ts and criterios_a.ts",
+   "es": "Evalúa el ejemplo de cada criterio con el estado de demostración de su laboratorio. Lo que importa aquí no es si aprueba, sino que haya un verificador que responda cumple/no cumple con detalle: ninguno puede caer en el caso por defecto («sin verificador»). Los que necesitan el núcleo pueden responder que no pudieron medir, pero nunca quedar sin implementar.",
+   "en": "Evaluates each criterion's example with its lab's demo state. What matters here is not whether it passes but that a checker answers pass/fail with detail: none may fall into the default case (“no checker”). Those needing the core may answer they couldn't measure, but never be unimplemented.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/cobertura.test.ts",
+   "titulo_es": "cada criterio aparece en algún archivo de pruebas",
+   "titulo_en": "Every criterion appears in some test file",
+   "referencia": "pruebas/criterios_*.test.ts (propios) y pruebas/*_a.test.ts (labs A) || pruebas/criterios_*.test.ts and *_a.test.ts",
+   "es": "Busca { c: \"…\" } de cada criterio en los archivos de pruebas (sin contar este). Si alguien agrega un criterio al catálogo sin escribir su prueba, esta prueba dice cuál falta.",
+   "en": "Looks for each criterion's { c: \"…\" } in the test files (not counting this one). If someone adds a criterion to the catalogue without writing its test, this says which one is missing.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/cobertura.test.ts",
+   "titulo_es": "cada laboratorio tiene estado, demo, nombre, lema e icono",
+   "titulo_en": "Every lab has state, demo, name, motto and icon",
+   "referencia": "PLAN.md, tabla de laboratorios (17: 8 de labs A y 9 propios) y herramientas/registro.ts || PLAN.md labs table and registro.ts",
+   "es": "Los 17 laboratorios están en el registro, cada uno con nombre y lema bilingües, icono, un estado de demostración y un normalizar que convierte un `inicial` vacío en un estado completo (un objeto). Si faltara uno, la página «Laboratorios» o el paso «Probar» de una semana quedarían en blanco.",
+   "en": "The 17 labs are in the registry, each with bilingual name and motto, icon, a demo state and a normalizar that turns an empty `inicial` into a complete state (an object). If one were missing, the “Labs” page or a week's “Try” step would be blank.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/cobertura.test.ts",
+   "titulo_es": "los `inicial` de las semanas 10–16 se leen en los estados de los laboratorios",
+   "titulo_en": "Weeks 10–16 `inicial` states are read into the lab states",
+   "referencia": "convenciones de las semanas: canal { stem, hpf_hz, eq, comp }, efectos { bpm, nota, retardo, reverb }, edicion { semilla, cortes, … }, alinear { demo: { a, b } }, oido { tipo, dificultad }, bitacora { campos, entradas } || week conventions",
+   "es": "Lo que una semana escribe en `inicial` es lo que el estudiante ve y lo que se corrige: el canal abre la voz con el pasa altos y el compresor encendido; los efectos, el tempo y la figura; la edición, la semilla y un corte en 0 s; u11 abre el alineador con las muestras bombo_dentro/bombo_fuera (no con la demo sintética); el oído, su tipo y dificultad; la bitácora, sus campos.",
+   "en": "What a week writes in `inicial` is what the student sees and what gets graded: the channel opens the vocal with high-pass and compressor on; effects, the tempo and note value; editing, the seed and a cut at 0 s; u11 opens the aligner with the bombo_dentro/bombo_fuera samples (not the synthetic demo); ear training, its type and difficulty; the log, its fields.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_a.test.ts",
+   "titulo_es": "describirCriterioA describe los 18 criterios del grupo en los dos idiomas y evaluarA ignora los ajenos",
+   "titulo_en": "describirCriterioA describes the group's 18 criteria in both languages and evaluarA ignores foreign ones",
+   "referencia": "contenido/tipos.ts (Criterio) y PLAN.md «Laboratorios» || contenido/tipos.ts (Criterio) and PLAN.md “Labs”",
+   "es": "Para cada criterio de CRITERIOS_A, con valores de ejemplo, la descripción existe en español y en inglés y no está vacía. Un criterio de otro grupo («opcion», «sonoridad») devuelve undefined en evaluarA y en describirCriterioA, para que el agente «shell» siga con su propio verificador.",
+   "en": "For every criterion in CRITERIOS_A, with sample values, the description exists in Spanish and English and is not empty. A criterion from another group (“opcion”, “sonoridad”) returns undefined from evaluarA and describirCriterioA so the “shell” agent falls through to its own checker.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_a.test.ts",
+   "titulo_es": "normalizarA completa un estado parcial con los valores por omisión y rechaza ids ajenos",
+   "titulo_en": "normalizarA completes a partial state with defaults and rejects foreign ids",
+   "referencia": "tipos.ts: Ejercicio.inicial es parcial; estados_a.ts INICIAL_A || tipos.ts: Ejercicio.inicial is partial; estados_a.ts INICIAL_A",
+   "es": "Un ejercicio puede escribir solo {micro:{patron:'omni'}} para el estudio: el resto (sala, fuente, posición y ángulo del micro) se completa. Un valor de tipo equivocado (ancho: «mucho») se reemplaza por el de omisión, las zonas repetidas del mapa se quitan y un id que no es de este grupo («canal») devuelve undefined.",
+   "en": "An exercise may write only {micro:{patron:'omni'}} for the studio: the rest (room, source, mic position and angle) is filled in. A wrongly typed value (ancho: “a lot”) is replaced by the default, repeated map zones are removed and an id not in this group (“canal”) returns undefined.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_a.test.ts",
+   "titulo_es": "mapa_zonas: se cumplen solo si están todas las zonas pedidas",
+   "titulo_en": "mapa_zonas: met only when all requested zones were found",
+   "referencia": "u01 (semana 1): misiones del laboratorio «mapa» || u01 (week 1): “mapa” lab missions",
+   "es": "Con encontradas = armar, monitoreo y fader, pedir armar y monitoreo se cumple; pedir además mastering no, y el detalle nombra la zona que falta («Mastering») para que el estudiante sepa qué misión le queda.",
+   "en": "With found = armar, monitoreo and fader, asking for armar and monitoreo passes; also asking for mastering doesn't, and the detail names the missing zone (“Mastering”) so the student knows which mission is left.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_a.test.ts",
+   "titulo_es": "sala_volumen_rango: volumen = ancho × largo × alto",
+   "titulo_en": "sala_volumen_rango: volume = width × length × height",
+   "referencia": "Definición de volumen de una caja rectangular (PLAN: sala.analizar devuelve volumen) || Volume of a rectangular box",
+   "es": "4 × 5 × 2,6 m = 52 m³ está dentro de 40–60 m³; una cabina de 3 × 3 × 2,4 m = 21,6 m³ no. Es geometría pura: no hace falta el núcleo y el detalle muestra las tres medidas.",
+   "en": "4 × 5 × 2.6 m = 52 m³ is within 40–60 m³; a 3 × 3 × 2.4 m booth = 21.6 m³ isn't. It's pure geometry: no core needed and the detail shows the three dimensions.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_a.test.ts",
+   "titulo_es": "golpes_precision: desviación media absoluta y cantidad mínima de golpes",
+   "titulo_en": "golpes_precision: mean absolute deviation and minimum number of taps",
+   "referencia": "Prueba de golpes del molde PPM; ±20 ms ≈ umbral de tocar «a tiempo» || PPM tap test; ±20 ms ≈ “in time” threshold",
+   "es": "8 golpes de ±12 ms (media absoluta 12) cumplen 20 ms / 8 golpes; los negativos (adelantarse) cuentan igual que los positivos, porque se mide el valor absoluto. 5 golpes no alcanzan los 8 pedidos, y 8 golpes de 35 ms superan el límite.",
+   "en": "8 taps of ±12 ms (absolute mean 12) meet 20 ms / 8 taps; negative ones (rushing) count the same as positive ones because the absolute value is measured. 5 taps don't reach the required 8, and 8 taps of 35 ms exceed the limit.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_a.test.ts",
+   "titulo_es": "polar_patron y digital_config comparan la elección del estudiante",
+   "titulo_en": "polar_patron and digital_config compare the student's choice",
+   "referencia": "u04 (patrones) y u08 (48 kHz / 24 bits para grabar en openDAW) || u04 (patterns) and u08 (48 kHz / 24 bits for recording in openDAW)",
+   "es": "Elegir supercardioide cumple si se aceptan supercardioide o hipercardioide, y omni no. 48 000 Hz y 24 bits cumple la configuración pedida; 44 100 Hz y 24 bits no, y el detalle dice qué se tiene y qué se pide.",
+   "en": "Choosing supercardioid passes if super- or hypercardioid are accepted, and omni doesn't. 48,000 Hz and 24 bits meets the requested setup; 44,100 Hz and 24 bits doesn't, and the detail says what you have and what's requested.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_a.test.ts",
+   "titulo_es": "sin el núcleo, ningún criterio acústico se da por cumplido y el detalle lo dice",
+   "titulo_en": "sin el núcleo, ningún criterio acústico se da por cumplido y el detalle lo dice",
+   "referencia": "",
+   "es": "",
+   "en": "",
+   "ok": false
+  },
+  {
+   "archivo": "pruebas/criterios_a.test.ts",
+   "titulo_es": "sala_rt60_rango usa el RT60 de Sabine del núcleo y la absorción lo baja",
+   "titulo_en": "sala_rt60_rango uses the core's Sabine RT60 and absorption lowers it",
+   "referencia": "Sabine: RT60 = 0,161·V / A (sala.analizar); media de 500 Hz y 1 kHz || Sabine: RT60 = 0.161·V / A",
+   "es": "La misma sala de 4 × 5 × 2,6 m con todo de hormigón tiene un RT60 mayor que con alfombra y paneles absorbentes (más área de absorción A). El criterio aprueba un rango que contiene el RT60 que da el núcleo y reprueba uno que queda por debajo.",
+   "en": "The same 4 × 5 × 2.6 m room in bare concrete has a longer RT60 than with carpet and absorber panels (more absorption area A). The criterion passes a range containing the core's RT60 and fails one below it.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_a.test.ts",
+   "titulo_es": "ganancia: recorte, rango del pico y señal/ruido según cadena.niveles",
+   "titulo_en": "Gain: clipping, peak range and SNR from cadena.niveles",
+   "referencia": "94 dB SPL = 1 Pa; −18 dBFS = +4 dBu; 0 dBFS es el techo del conversor || 94 dB SPL = 1 Pa; −18 dBFS = +4 dBu; 0 dBFS is the converter ceiling",
+   "es": "Una voz de 94 dB SPL con un micro de 2,5 mV/Pa y 40 dB de preamplificador no recorta; una caja de 132 dB SPL con 20 mV/Pa y 70 dB recorta. El rango del pico se evalúa con el pico que da el núcleo, y subir la ganancia del preamplificador (sin recortar) mejora la relación señal/ruido.",
+   "en": "A 94 dB SPL voice with a 2.5 mV/Pa mic and 40 dB of preamp doesn't clip; a 132 dB SPL snare with 20 mV/Pa and 70 dB clips. The peak range is checked with the core's peak, and raising preamp gain (without clipping) improves the SNR.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_a.test.ts",
+   "titulo_es": "latencia_total_max: búfer chico, cable y monitoreo directo frente a Bluetooth",
+   "titulo_en": "latencia_total_max: small buffer, cable and direct monitoring vs Bluetooth",
+   "referencia": "Manual de openDAW «Latency»: < 10 ms excelente, > 25 ms aviso, Bluetooth 150–300 ms || openDAW manual “Latency”",
+   "es": "64 muestras a 48 kHz, interfaz USB, auriculares con cable y monitoreo directo dan menos latencia que la misma configuración con salida Bluetooth, que pasa de 100 ms. El criterio usa el total del núcleo: 25 ms se cumple con cable y no con Bluetooth.",
+   "en": "64 samples at 48 kHz, USB interface, wired headphones and direct monitoring give less latency than the same setup with Bluetooth output, which exceeds 100 ms. The criterion uses the core's total: 25 ms is met with cable and not with Bluetooth.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_a.test.ts",
+   "titulo_es": "polar_rechazo: el cardioide rechaza lo de atrás, el omni no",
+   "titulo_en": "polar_rejection: the cardioid rejects what's behind, the omni doesn't",
+   "referencia": "g(θ) = A + B·cos θ: cardioide (0,5; 0,5) → g(180°) = 0; omni (1; 0) || g(θ) = A + B·cos θ",
+   "es": "Fuente a 0° y ruido a 180°: con cardioide el ruido queda al menos 15 dB abajo (el modelo de primer orden lo anula); con omni a 1 kHz entra casi igual que la fuente y no llega a 6 dB de rechazo. Con figura 8 y el ruido a 90° también se cumple.",
+   "en": "Source at 0° and noise at 180°: with a cardioid the noise is at least 15 dB down (the first-order model nulls it); with an omni at 1 kHz it comes in almost as loud as the source and doesn't reach 6 dB of rejection. With figure-8 and the noise at 90° it also passes.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_a.test.ts",
+   "titulo_es": "estudio: distancia, eje (convención del ángulo), proximidad y fuga",
+   "titulo_en": "Studio: distance, axis (angle convention), proximity and bleed",
+   "referencia": "estudio.analizar; ángulo del micro en grados matemáticos: 0 = +x, antihorario (como atan2); micro a la derecha de la fuente que le apunta = 180 || math degrees: 0 = +x, counterclockwise; mic to the right of the source aiming at it = 180",
+   "es": "Fuente en (2; 2,5) y micro en (2; 3,1): 0,6 m. Apuntando a 270° (hacia −y, la fuente) está en eje; girado a 90° queda de espaldas (180° fuera de eje). Un micro a la derecha de la fuente que le apunta usa 180° (grados matemáticos, antihorario). Un cardioide a 5 cm tiene más realce por proximidad que a 1 m. Sin segunda fuente, la fuga no se puede medir y el criterio lo dice; con la batería lejos, la fuga cumple un límite holgado.",
+   "en": "Source at (2, 2.5) and mic at (2, 3.1): 0.6 m. Aimed at 270° (toward −y, the source) it is on axis; turned to 90° it faces away (180° off axis). A mic to the right of the source aiming at it uses 180° (math degrees, counterclockwise). A cardioid at 5 cm has more proximity boost than at 1 m. Without a second source bleed can't be measured and the criterion says so; with the drums far away, bleed meets a loose limit.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_a.test.ts",
+   "titulo_es": "fase: regla 3:1, alineación por el retraso del núcleo y correlación",
+   "titulo_en": "Phase: 3:1 rule, alignment by the core's delay and correlation",
+   "referencia": "Retraso = (d2 − d1) / 343 m/s; regla 3:1; ajuste en ms como GM Fase || Delay = (d2 − d1) / 343 m/s; 3:1 rule",
+   "es": "Con 0,3 y 0,6 m la relación es 2:1 (no cumple 3:1); con 0,3 y 0,9 m sí. El micro lejano llega unos 0,87 ms tarde: sin ajuste el retraso residual supera 0,1 ms; ajustando exactamente el retraso que da el núcleo queda por debajo. La correlación se compara con la que da el núcleo.",
+   "en": "With 0.3 and 0.6 m the ratio is 2:1 (fails 3:1); with 0.3 and 0.9 m it passes. The far mic arrives about 0.87 ms late: unadjusted the residual delay exceeds 0.1 ms; adjusting exactly by the core's delay brings it below. Correlation is compared with the core's value.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_a.test.ts",
+   "titulo_es": "los materiales del laboratorio «sala» están documentados para el núcleo",
+   "titulo_en": "The “sala” lab materials are documented for the core",
+   "referencia": "PLAN.md: sala.analizar acepta materiales:{piso, techo, paredes} || PLAN.md: sala.analizar accepts materiales",
+   "es": "Cada material que el estudiante puede elegir (hormigón, ladrillo, yeso, madera, baldosa, vidrio, alfombra, cortina, panel absorbente) es un id en minúsculas sin espacios, el formato de los ids del núcleo; así sala.analizar los reconoce sin traducción.",
+   "en": "Every material the student can choose (concrete, brick, plaster, wood, tile, glass, carpet, curtain, absorber panel) is a lowercase id without spaces, the core's id format, so sala.analizar recognises them without translation.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_audio.test.ts",
+   "titulo_es": "audio_duracion: la duración sale de la cabecera WAV, sin núcleo",
+   "titulo_en": "audio_duracion: the length comes from the WAV header, no core needed",
+   "referencia": "criterio audio_duracion { min, max? }; cabecera WAV (cuadros ÷ frecuencia) || audio_duracion criterion; WAV header (frames ÷ sample rate)",
+   "es": "Para 15–40 s: una mezcla de 20 s aprueba, una de 9 s no, y sin archivos pide cargar uno. La duración se calcula en JS al leer el WAV (cuadros ÷ frecuencia), así que este criterio funciona aunque el núcleo no haya cargado. En Medidor vale lo mismo con el archivo cargado.",
+   "en": "For 15–40 s: a 20 s mix passes, a 9 s one doesn't, and with no files it asks to load one. The length is computed in JS when reading the WAV (frames ÷ sample rate), so this criterion works even if the core hasn't loaded. In Meter the same applies to the loaded file.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_audio.test.ts",
+   "titulo_es": "formato_wav y misma_frecuencia: bits y frecuencia leídos del WAV",
+   "titulo_en": "formato_wav and misma_frecuencia: bits and rate read from the WAV",
+   "referencia": "criterios formato_wav { bitsMin?, frecuencia? } y misma_frecuencia; entrega del curso: WAV de 24 bits a 48 kHz || formato_wav and misma_frecuencia criteria; course delivery: 24-bit 48 kHz WAV",
+   "es": "Un seno escrito como WAV de 24 bits a 48 kHz cumple «al menos 24 bits a 48 000 Hz»; el mismo a 16 bits no, y el detalle muestra el formato de cada archivo. Si un stem está a 44 100 Hz y el resto a 48 000, misma_frecuencia falla nombrando las dos frecuencias: al importarlos juntos en openDAW uno sonaría desafinado o se remuestrearía.",
+   "en": "A sine written as a 24-bit 48 kHz WAV meets “at least 24 bits at 48,000 Hz”; the same at 16 bits doesn't, and the detail shows each file's format. If a stem is at 44,100 Hz and the rest at 48,000, misma_frecuencia fails naming both rates: imported together into openDAW one would sound off-pitch or be resampled.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_audio.test.ts",
+   "titulo_es": "stems_minimos: stems con la misma duración y frecuencia",
+   "titulo_en": "stems_minimos: stems with the same length and sample rate",
+   "referencia": "criterio stems_minimos { n }; exportación de stems de openDAW: todos desde el mismo inicio y fin || stems_minimos criterion; openDAW stem export: all from the same start and end",
+   "es": "Cuatro stems de 30 s a 48 kHz cumplen n = 4 (la mezcla no cuenta como stem). Si uno dura 28 s solo coinciden 3 y falla: al alinearlos en otro DAW quedarían corridos. Se toleran 10 ms de diferencia por redondeos del exportador.",
+   "en": "Four 30 s stems at 48 kHz meet n = 4 (the mix doesn't count as a stem). If one lasts 28 s only 3 match and it fails: lined up in another DAW they'd be shifted. A 10 ms difference is tolerated for exporter rounding.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_audio.test.ts",
+   "titulo_es": "sonoridad y pico_real_max: un seno de 1 kHz a 0,5 mide ≈ −9 LUFS y −6 dBTP",
+   "titulo_en": "sonoridad and pico_real_max: a 0.5 1 kHz sine measures ≈ −9 LUFS and −6 dBTP",
+   "referencia": "ITU-R BS.1770 / EBU R 128 (medir.sonoridad del núcleo): un seno de 1 kHz de pico 0,5 (−6 dBFS) tiene RMS −9 dBFS y, con el filtro K casi plano a 1 kHz, ≈ −9 LUFS || ITU-R BS.1770 / EBU R 128: a 1 kHz sine peaking at 0.5 has −9 dBFS RMS and ≈ −9 LUFS",
+   "es": "El seno de 5 s se escribe como WAV, se carga y el núcleo lo mide: ≈ −9 LUFS integrados (rango −10…−8 aprueba, −16…−12 no) y pico real ≈ −6 dBTP (cumple ≤ −1 dBTP). Al subirlo a amplitud 1,0 el pico real llega a 0 dBTP y falla ≤ −1 dBTP: es el error típico de una mezcla que sale recortada.",
+   "en": "The 5 s sine is written as WAV, loaded and measured by the core: ≈ −9 integrated LUFS (range −10…−8 passes, −16…−12 doesn't) and true peak ≈ −6 dBTP (meets ≤ −1 dBTP). Raised to amplitude 1.0 the true peak reaches 0 dBTP and fails ≤ −1 dBTP: the typical mistake of a mix that comes out clipped.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_audio.test.ts",
+   "titulo_es": "desfase_max_ms: residual tras el ajuste y polaridad",
+   "titulo_en": "desfase_max_ms: residual after adjustment and polarity",
+   "referencia": "op medir.alinear del núcleo (correlación cruzada); dos micrófonos a distinta distancia: 1 ms ≈ 34 cm de diferencia || core op medir.alinear (cross-correlation); two mics at different distances: 1 ms ≈ 34 cm",
+   "es": "En la demo, B es A corrida 3,4 ms y con la polaridad invertida. Sin ajustar, falla (≤ 0,1 ms). Adelantada 3,4 ms (ajuste −3,4) pero sin invertir, el desfase es casi cero y aun así falla porque la correlación es negativa: el detalle pide invertir B. Adelantada e invertida, aprueba. Así se refleja lo que pasa en la consola: dos micros alineados pero en contrafase se cancelan al sumarlos en mono.",
+   "en": "In the demo, B is A shifted 3.4 ms with inverted polarity. Unadjusted, it fails (≤ 0.1 ms). Moved 3.4 ms earlier (adjust −3.4) but not inverted, the offset is almost zero and it still fails because the correlation is negative: the detail asks to invert B. Moved earlier and inverted, it passes. This mirrors the console: two aligned mics out of polarity cancel when summed to mono.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_canal_efectos_oido.test.ts",
+   "titulo_es": "canal_hpf_rango: pasa altos encendido y dentro del rango",
+   "titulo_en": "canal_hpf_rango: high-pass on and within range",
+   "referencia": "criterio canal_hpf_rango; práctica de estudio: pasa altos de voz entre 60 y 120 Hz || canal_hpf_rango criterion; studio practice: vocal high-pass between 60 and 120 Hz",
+   "es": "Para una voz con rango 60–120 Hz: el pasa altos a 80 Hz aprueba; a 200 Hz falla (adelgaza la voz) y apagado (0 Hz) también, con un mensaje que lo dice. El estado guarda 0 cuando el filtro está apagado, así que no hay un «encendido a 0 Hz» ambiguo.",
+   "en": "For a vocal with range 60–120 Hz: the high-pass at 80 Hz passes; at 200 Hz it fails (it thins the voice) and off (0 Hz) too, with a message saying so. The state stores 0 when the filter is off, so there's no ambiguous “on at 0 Hz”.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_canal_efectos_oido.test.ts",
+   "titulo_es": "canal_eq_corte: una banda que corta en la zona pedida",
+   "titulo_en": "canal_eq_corte: a band cutting in the requested zone",
+   "referencia": "criterio canal_eq_corte; la «caja» o lodo de 200–500 Hz que se suele recortar en voces y bombos || canal_eq_corte criterion; the 200–500 Hz “boxiness” usually cut on vocals and kick",
+   "es": "Con la zona 200–500 Hz: una campana de −4 dB a 350 Hz aprueba; la misma banda con +3 dB (realce) falla, y un corte a 2 kHz también, porque está fuera de la zona. Los filtros pasa altos y pasa bajos no cuentan como corte de EQ.",
+   "en": "With the 200–500 Hz zone: a −4 dB bell at 350 Hz passes; the same band at +3 dB (boost) fails, and a cut at 2 kHz too, because it's outside the zone. High-pass and low-pass filters do not count as an EQ cut.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_canal_efectos_oido.test.ts",
+   "titulo_es": "canal_reduccion_rango: la reducción media del compresor la mide el núcleo",
+   "titulo_en": "canal_reduccion_rango: the compressor's mean reduction is measured by the core",
+   "referencia": "op dsp.canal del núcleo (PLAN.md); práctica de mezcla: 3–6 dB de reducción en una voz || core op dsp.canal; mixing practice: 3–6 dB of reduction on a vocal",
+   "es": "Sobre la voz de la canción de prueba (sesion.multipista), un compresor con umbral muy alto (0 dB) casi no reduce y falla el rango 1–20 dB; con umbral −40 dB y relación 8:1 la reducción media entra en el rango. Con el compresor apagado falla sin llamar al núcleo. La cifra es la misma que verá el estudiante en el medidor de reducción.",
+   "en": "On the test song's vocal (sesion.multipista), a compressor with a very high threshold (0 dB) barely reduces and fails the 1–20 dB range; with −40 dB threshold and 8:1 ratio the mean reduction falls in range. With the compressor off it fails without calling the core. The figure is the same the student sees on the reduction meter.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_canal_efectos_oido.test.ts",
+   "titulo_es": "efectos_predelay_rango: predelay de la reverb",
+   "titulo_en": "efectos_predelay_rango: reverb predelay",
+   "referencia": "criterio efectos_predelay_rango; práctica de mezcla: 20–40 ms de predelay separan la voz de su reverb || efectos_predelay_rango criterion; 20–40 ms of predelay separate the vocal from its reverb",
+   "es": "Con el rango 20–40 ms: 30 ms aprueba; 5 ms falla (la reverb tapa el ataque) y la reverb apagada también, aunque el número esté bien.",
+   "en": "With the 20–40 ms range: 30 ms passes; 5 ms fails (the reverb masks the attack) and a reverb that is off fails too, even if the number is right.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_canal_efectos_oido.test.ts",
+   "titulo_es": "efectos_retardo_sincronizado: el retardo cae en la figura del tempo (efectos.tempo)",
+   "titulo_en": "efectos_retardo_sincronizado: the delay lands on the tempo's note value",
+   "referencia": "op efectos.tempo del núcleo: negra = 60 000 / BPM ms; a 120 BPM una negra son 500 ms y una corchea 250 ms || core op efectos.tempo: quarter = 60,000 / BPM ms",
+   "es": "A 120 BPM con figura 1/4 la negra dura 500 ms: un retardo de 498 ms aprueba con tolerancia ± 5 ms; uno de 250 ms (corchea) falla y el detalle dice cuántos ms debería tener. La cuenta la hace el núcleo, igual que la tabla del laboratorio.",
+   "en": "At 120 BPM with note value 1/4 the quarter lasts 500 ms: a 498 ms delay passes with ± 5 ms tolerance; a 250 ms one (eighth) fails and the detail says how many ms it should be. The core does the calculation, same as the lab's table.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_canal_efectos_oido.test.ts",
+   "titulo_es": "oido_aciertos: cuentan las últimas rondas respondidas del tipo pedido",
+   "titulo_en": "oido_aciertos: the last answered rounds of the requested type count",
+   "referencia": "criterio oido_aciertos { min, de, tipo? } de tipos.ts; entrenamiento auditivo A/B/X (oido.ensayo) || oido_aciertos criterion; A/B/X ear training",
+   "es": "Para 4 de 5 en «eq_banda»: las últimas 5 respondidas con 4 aciertos aprueban aunque antes haya fallos (se valora el nivel actual). Con 3 aciertos falla. Las rondas de otro tipo («nivel») y las no respondidas no cuentan; con menos de 5 rondas el detalle dice cuántas lleva.",
+   "en": "For 4 of 5 in “eq_banda”: the last 5 answered with 4 correct pass even if earlier ones failed (the current level is what counts). With 3 correct it fails. Rounds of another type (“nivel”) and unanswered ones don't count; with fewer than 5 rounds the detail says how many there are.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_edicion.test.ts",
+   "titulo_es": "edicion_tomas_min y edicion_sin_errores: el comp usa varias tomas y esquiva los errores",
+   "titulo_en": "edicion_tomas_min and edicion_sin_errores: the comp uses several takes and dodges the errors",
+   "referencia": "ops edicion.tomas y edicion.analizar del núcleo (PLAN.md); comping: armar la toma final con los mejores tramos de varias || core ops edicion.tomas and edicion.analizar; comping: building the final take from the best sections of several",
+   "es": "Con la semilla 7 el núcleo genera 3 tomas de 8 s con errores marcados (notas falsas, ruidos…). Un comp hecho solo con la toma 0 usa 1 toma: falla «al menos 2». Si la toma 0 tiene errores, además falla «sin errores». Un comp que cada medio segundo elige una toma sin errores en ese tramo usa varias tomas y no deja errores dentro: aprueba los dos. El análisis es el mismo que ve el estudiante en el laboratorio.",
+   "en": "With seed 7 the core generates 3 takes of 8 s with marked errors (wrong notes, noises…). A comp made only of take 0 uses 1 take: it fails “at least 2”. If take 0 has errors it also fails “no errors”. A comp that every half second picks a take with no errors in that section uses several takes and leaves no errors inside: it passes both. The analysis is the same the student sees in the lab.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_edicion.test.ts",
+   "titulo_es": "edicion_sin_clics: un corte seco salta; con fundido y cruce por cero no",
+   "titulo_en": "edicion_sin_clics: a hard cut jumps; with a fade and zero crossing it doesn't",
+   "referencia": "op edicion.analizar (clics: saltos de la forma de onda en los cortes); práctica de edición: fundido cruzado corto y corte en el cruce por cero || core op edicion.analizar; editing practice: short crossfade and cut at the zero crossing",
+   "es": "Un comp que alterna las tres tomas en cortes secos (0 ms de fundido, sin buscar el cruce por cero) deja saltos en la forma de onda: el núcleo los marca como clics y el criterio falla diciendo en qué segundos. Los mismos cortes con 10 ms de fundido de potencia y cruce por cero no tienen clics y aprueban. Es lo que se oye: un «tic» en cada empalme mal hecho.",
+   "en": "A comp alternating the three takes with hard cuts (0 ms fade, no zero-crossing snap) leaves jumps in the waveform: the core marks them as clicks and the criterion fails saying at which seconds. The same cuts with a 10 ms power fade and zero crossing have no clicks and pass. It's what you hear: a “tick” at every badly made splice.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_formularios.test.ts",
+   "titulo_es": "lista_completa: todos los campos pedidos con texto",
+   "titulo_en": "lista_completa: every requested field has text",
+   "referencia": "criterio { c: \"lista_completa\", campos } de tipos.ts; plan de sesión (sesion) y bitácora de producción (bitacora, u16) || criterion lista_completa; session plan and production log",
+   "es": "Con los campos «artista», «tempo» y «tonalidad» pedidos: si los tres tienen texto aprueba; si «tonalidad» está vacío o solo tiene espacios falla y el detalle nombra el campo que falta. En la bitácora vale lo mismo con los 15 campos de u16. Así el estudiante sabe exactamente qué le queda por documentar.",
+   "en": "With fields “artista”, “tempo” and “tonalidad” requested: if all three have text it passes; if “tonalidad” is empty or only spaces it fails and the detail names the missing field. In the log the same applies to u16's 15 fields. So the student knows exactly what is left to document.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_formularios.test.ts",
+   "titulo_es": "sesion_entradas_min: filas completas de la lista de entradas",
+   "titulo_en": "sesion_entradas_min: complete rows in the input list",
+   "referencia": "criterio { c: \"sesion_entradas_min\", n } de tipos.ts; la lista de entradas (input list) de una sesión de estudio || criterion sesion_entradas_min; a studio session input list",
+   "es": "Una fila cuenta si tiene canal, fuente, micrófono, patrón y posición (las notas son opcionales). Con 4 filas completas se cumple n = 4; si a una le falta el micrófono quedan 3 y falla, y el detalle dice cuántas hay y qué necesita cada fila. Es la hoja que el técnico usa para cablear la sesión: una fila a medias es un canal que nadie sabe conectar.",
+   "en": "A row counts if it has channel, source, mic, pattern and position (notes are optional). With 4 complete rows n = 4 passes; if one lacks the mic only 3 remain and it fails, and the detail says how many there are and what each row needs. It is the sheet the engineer uses to patch the session: a half-filled row is a channel nobody knows how to connect.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_preguntas.test.ts",
+   "titulo_es": "opcion: solo la opción correcta aprueba",
+   "titulo_en": "opcion: only the correct option passes",
+   "referencia": "criterio { c: \"opcion\", correcta } de tipos.ts || criterion { c: \"opcion\", correcta } in tipos.ts",
+   "es": "Con la correcta en la posición 2, responder 2 aprueba; 0 no aprueba y no responder tampoco (pide elegir). Así una pregunta sin responder nunca cuenta como aprobada.",
+   "en": "With the correct answer at position 2, answering 2 passes; 0 does not and no answer doesn't either (it asks to choose). So an unanswered question never counts as passed.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_preguntas.test.ts",
+   "titulo_es": "opciones_multiples: todas las correctas y ninguna incorrecta",
+   "titulo_en": "opciones_multiples: all correct and no wrong ones",
+   "referencia": "criterio opciones_multiples (conjunto exacto) || opciones_multiples criterion (exact set)",
+   "es": "Si las correctas son 1 y 3: marcar [1, 3] aprueba; [1] falla (falta una); [1, 3, 0] falla (sobra una). El detalle cuenta cuántas faltan y cuántas sobran para que el estudiante sepa qué corregir.",
+   "en": "If the correct ones are 1 and 3: marking [1, 3] passes; [1] fails (one missing); [1, 3, 0] fails (one extra). The detail counts missing and extra so the student knows what to fix.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_preguntas.test.ts",
+   "titulo_es": "orden: la permutación exacta",
+   "titulo_en": "orden: the exact permutation",
+   "referencia": "criterio orden { correcto: number[] } || orden criterion { correcto: number[] }",
+   "es": "El orden [2, 0, 1] aprueba solo si se responde exactamente [2, 0, 1]; con dos pasos cambiados falla y el detalle dice cuántos pasos están en su lugar. Una lista incompleta pide ordenar todos.",
+   "en": "The order [2, 0, 1] passes only if exactly [2, 0, 1] is answered; with two steps swapped it fails and the detail says how many are in place. An incomplete list asks to order all of them.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_preguntas.test.ts",
+   "titulo_es": "respuesta_numerica: dentro de la tolerancia, con coma o punto",
+   "titulo_en": "respuesta_numerica: within tolerance, comma or point",
+   "referencia": "u10-e1: 128 / 48 000 s = 2,67 ms ± 0,05 || u10-e1: 128 / 48,000 s = 2.67 ms ± 0.05",
+   "es": "Para 2,67 ± 0,05: «2,667» (con coma decimal, como escribe un estudiante en español) y 2.7 aprueban; 2.8 no. Un texto que no es número pide escribir un número. La tolerancia evita rechazar redondeos razonables.",
+   "en": "For 2.67 ± 0.05: “2,667” (decimal comma, as a Spanish-speaking student writes) and 2.7 pass; 2.8 doesn't. Non-numeric text asks for a number. The tolerance avoids rejecting reasonable rounding.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/escenas_a.test.ts",
+   "titulo_es": "cada tipo de escena se dibuja sin error en español e inglés, al principio, al medio y al final",
+   "titulo_en": "Every scene type renders without error in Spanish and English, at start, middle and end",
+   "referencia": "contenido/tipos.ts (Escena) y escenas/EscenaVista.tsx; los videos la graban cuadro a cuadro con t || contenido/tipos.ts (Escena)",
+   "es": "Se dibujan los 16 tipos de Escena de tipos.ts (más «comparar» con dos de ellos) en t = 0, a mitad y al final de su duración, en los dos idiomas, con datos de ejemplo que tienen la forma de las respuestas del núcleo. Ninguno lanza error y cada uno muestra lo esencial (un SVG, la cancelación del peine, «alias», «Schroeder», LUFS…). Así una semana o un video nunca encuentran una escena rota.",
+   "en": "The 16 Escena types in tipos.ts (plus “comparar” with two of them) are rendered at t = 0, mid-way and at the end of their duration, in both languages, with sample data shaped like the core's responses. None throws and each shows its essentials (an SVG, the comb cancellation, “alias”, “Schroeder”, LUFS…). So a week or a video never hits a broken scene.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/escenas_a.test.ts",
+   "titulo_es": "sin datos, las escenas que los necesitan muestran «calculando» y no inventan cifras",
+   "titulo_en": "Without data, scenes that need it show “computing” and invent no figures",
+   "referencia": "PLAN.md: nada se simula fuera del núcleo || PLAN.md: nothing is simulated outside the core",
+   "es": "Las escenas polar, estudio, peine, cadena, muestreo, sala, curva, tomas y medidor necesitan datos del núcleo (necesitaDatos = true). Dibujadas sin datos muestran el aviso «Calculando con el núcleo…» y ninguna cifra en dB, Hz o LUFS. Las tarjetas, el flujo o la interfaz no los necesitan.",
+   "en": "The polar, studio, comb, chain, sampling, room, curve, takes and meter scenes need core data (necesitaDatos = true). Rendered without data they show “Computing with the core…” and no dB, Hz or LUFS figure. Cards, flow or interface don't need any.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/escenas_a.test.ts",
+   "titulo_es": "el sonido de cada escena se toma de su campo `sonido` (y de A o B en «comparar»)",
+   "titulo_en": "Each scene's sound comes from its `sonido` field (and from A or B in “comparar”)",
+   "referencia": "tipos.ts: SonidoEscena; motor.renderSonido lo renderiza con el núcleo || tipos.ts: SonidoEscena",
+   "es": "La escena de estudio con sonido estudio.render lo devuelve para el botón ▶ y los videos; las tarjetas no tienen sonido. En una comparación entre una escena sin sonido (A) y el medidor (B), el lado B devuelve el sonido del medidor.",
+   "en": "The studio scene with an estudio.render sound returns it for the ▶ button and the videos; cards have none. In a comparison between a soundless scene (A) and the meter (B), side B returns the meter's sound.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/escenas_a.test.ts",
+   "titulo_es": "cada ZonaOpenDAW de tipos.ts tiene un recuadro dentro de la ventana y se ve en su vista",
+   "titulo_en": "Every ZonaOpenDAW in tipos.ts has a box inside the window and is visible in its view",
+   "referencia": "tipos.ts (ZonaOpenDAW) y manuales de openDAW (Recording, Mixer, Mastering, Latency) || tipos.ts (ZonaOpenDAW) and openDAW manuals",
+   "es": "Se leen las 35 zonas declaradas en tipos.ts y se comprueba que ZONAS tiene exactamente esas, cada una con nombre en los dos idiomas, un recuadro de tamaño positivo dentro del lienzo de 1600 × 900 y presente en la lista de zonas de su propia vista. Las zonas «hijas» quedan dentro de su «madre» (armar y el menú dentro de la cabecera de la pista; fader, envíos y mute/solo dentro de la tira de canal; monitoreo y Measure Latency dentro de Capture Audio).",
+   "en": "The 35 zones declared in tipos.ts are read and ZONAS must have exactly those, each with a name in both languages, a positive-size box inside the 1600 × 900 canvas and listed in its own view. “Child” zones sit inside their “parent” (arm and menu inside the track header; fader, sends and mute/solo inside the channel strip; monitoring and Measure Latency inside Capture Audio).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/escenas_a.test.ts",
+   "titulo_es": "las seis vistas se dibujan y el acercamiento encuadra la zona activa en 16:9",
+   "titulo_en": "The six views render and the zoom frames the active zone in 16:9",
+   "referencia": "Escena «interfaz» (tipos.ts): acercamiento, flecha y rótulo por zona || “interfaz” scene: zoom, arrow and label per zone",
+   "es": "Cada vista (arreglo, mezclador, dispositivos, captura, mastering, exportar) se dibuja como SVG con su nombre. Para cada zona, la caja de cámara contiene la zona, queda dentro del lienzo y conserva la proporción 16:9 (para que el video no se deforme). Si se pide una zona que no se ve en la vista elegida (fader en el arreglo), el esquema cambia a la vista de la zona.",
+   "en": "Each view (arrangement, mixer, devices, capture, mastering, export) renders as an SVG with its name. For every zone, the camera box contains the zone, stays inside the canvas and keeps 16:9 (so the video isn't distorted). If a zone not visible in the chosen view is requested (fader in the arrangement), the sketch switches to the zone's view.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/escenas_a.test.ts",
+   "titulo_es": "todas las misiones del laboratorio «mapa» se pueden resolver",
+   "titulo_en": "Every “mapa” lab mission can be solved",
+   "referencia": "herramientas/mapa (MISIONES) y criterio mapa_zonas || herramientas/mapa (MISIONES) and mapa_zonas",
+   "es": "Cada misión pide una zona que existe y que se ve en la vista con que empieza la misión (o se resuelve con su atajo de teclado: Shift+2 para el mezclador, Shift+Enter para Spotlight). No hay dos misiones con la misma zona, así cada zona encontrada corresponde a una sola misión.",
+   "en": "Each mission asks for an existing zone that is visible in the view the mission starts with (or is solved with its keyboard shortcut: Shift+2 for the mixer, Shift+Enter for Spotlight). No two missions share a zone, so every found zone maps to one mission.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/escenas_a.test.ts",
+   "titulo_es": "«ver dónde»: el estado del mapa conserva la zona que hay que resaltar y el atajo del mezclador es Shift+2",
+   "titulo_en": "“Show where”: the map state keeps the zone to highlight and the mixer shortcut is Shift+2",
+   "referencia": "estados_a.normalizarA; openDAW GlobalShortcuts (Shift+2 mezclador, M = mute) || openDAW GlobalShortcuts (Shift+2 mixer, M = mute)",
+   "es": "Un paso openDAW abre el mapa con {resaltar: zona, zona}: normalizarA conserva los dos campos (y descarta valores que no son texto) y el laboratorio dibuja esa zona activa y acercada. La misión del mezclador se resuelve con Shift+2 (reconocido por la tecla física, sin importar la distribución del teclado), no con M, que en openDAW silencia la pista editada.",
+   "en": "An openDAW step opens the map with {resaltar: zone, zona}: normalizarA keeps both fields (and drops non-text values) and the lab draws that zone active and zoomed. The mixer mission is solved with Shift+2 (matched by the physical key, regardless of keyboard layout), not M, which mutes the edited track in openDAW.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/escenas_a.test.ts",
+   "titulo_es": "las escenas con datos se calculan con el wasm real y se dibujan",
+   "titulo_en": "Data scenes are computed with the real wasm and rendered",
+   "referencia": "escenas/datos.ts (calcularDatosEscena) y la API del núcleo en PLAN.md || escenas/datos.ts and the core API in PLAN.md",
+   "es": "Para polar, estudio, peine, cadena, muestreo y sala, calcularDatosEscena pide los datos al núcleo C++ (el mismo wasm del navegador y de los videos) y la escena se dibuja con ellos sin el aviso de «calculando».",
+   "en": "For polar, studio, comb, chain, sampling and room, calcularDatosEscena asks the C++ core (the same wasm used by the browser and the videos) and the scene renders with it without the “computing” notice.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "nota de 0 a 5 proporcional a los ejercicios, con un decimal",
+   "titulo_en": "0–5 grade proportional to exercises, one decimal",
+   "referencia": "PIAA de Grabación Musical: nota de 0 a 5 del tablero (seguimiento); escala colombiana 0,0–5,0 || Music Recording PIAA: 0–5 dashboard grade (follow-up); Colombian 0.0–5.0 scale",
+   "es": "La nota es 5 × aprobados ÷ total, redondeada a un decimal: 0 de 110 da 0,0; 55 de 110 da 2,5; 110 de 110 da 5,0; 66 de 110 da 3,0 (la nota mínima aprobatoria). Más aprobados de los que existen no superan 5. Es la cifra que el tutor copia al calificador de Moodle.",
+   "en": "The grade is 5 × passed ÷ total, rounded to one decimal: 0 of 110 gives 0.0; 55 of 110 gives 2.5; 110 of 110 gives 5.0; 66 of 110 gives 3.0 (the minimum passing grade). More passes than exist never exceed 5. It is the figure the tutor copies into the Moodle gradebook.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "el resumen cuenta los 103 ejercicios y los 16 productos por semana",
+   "titulo_en": "The summary counts the 103 exercises and 16 products by week",
+   "referencia": "16 unidades sintéticas con 103 ejercicios (pruebas/unidades_sinteticas.ts), para que la prueba no dependa del contenido || 16 synthetic units with 103 exercises, so the test does not depend on the content",
+   "es": "Con todos los ejercicios de la semana 3 y su producto aprobados, el informe dice 16 semanas, 103 ejercicios en total, los de la semana 3 aprobados y sin pendientes, el producto 3 aprobado y el resto pendiente. La nota sale del mismo conteo. Si el resumen se descuadrara, el tutor calificaría con cifras falsas.",
+   "en": "With all of week 3's exercises and its product passed, the report shows 16 weeks, 103 exercises in total, week 3's passed with none pending, product 3 passed and the rest pending. The grade comes from the same count. If the summary were off, the tutor would grade with false figures.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "la huella delata un informe cambiado a mano",
+   "titulo_en": "The fingerprint exposes a hand-edited report",
+   "referencia": "FNV-1a de 32 bits sobre el JSON con claves ordenadas || 32-bit FNV-1a over the key-sorted JSON",
+   "es": "Un informe recién descargado se lee como íntegro, aunque se guarde con otra sangría o con las claves en otro orden. Si alguien sube su nota o agrega un ejercicio aprobado en el archivo, la huella deja de coincidir y el tablero lo marca ⚠. No es una firma digital (se podría recalcular), pero evita que un archivo dañado o retocado pase sin aviso.",
+   "en": "A freshly downloaded report reads as intact, even if saved with other indentation or keys in another order. If someone raises their grade or adds a passed exercise in the file, the fingerprint stops matching and the dashboard flags it ⚠. It is not a digital signature (it could be recomputed), but it keeps a damaged or tampered file from slipping through unnoticed.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "el tablero rehace las cifras: una nota cambiada a mano no cuenta",
+   "titulo_en": "The dashboard recomputes the figures: a hand-edited grade doesn't count",
+   "referencia": "nota = 5 × aprobados ÷ 103 sobre aprobadosPorId (PIAA VIII) || grade = 5 × passed ÷ 103 over aprobadosPorId (PIAA VIII)",
+   "es": "Un informe con 99 ejercicios aprobados al que alguien le escribió nota 5 se muestra con su nota verdadera, 4,8, porque el tablero vuelve a contar los aprobados con las unidades del curso; la lectura sigue diciendo que el archivo no es íntegro. La «semana actual» del grupo es la última con algún ejercicio o producto aprobado, y hasta ahí se listan los productos pendientes.",
+   "en": "A report with 99 passed exercises where someone typed grade 5 shows its true grade, 4.8, because the dashboard recounts the passes against the course units; the reading still says the file isn't intact. The group's “current week” is the last one with any passed exercise or product, and pending products are listed up to there.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "el tablero rechaza archivos que no son informes",
+   "titulo_en": "The dashboard rejects files that aren't reports",
+   "referencia": "campo tipo = «gm-tspm-informe», version = 1 || field tipo = “gm-tspm-informe”, version = 1",
+   "es": "Un archivo que no es JSON, un JSON de otra cosa (por ejemplo un proyecto exportado), una versión futura o un informe sin sus campos se rechazan con un motivo, en vez de mostrar una fila vacía o romper el tablero.",
+   "en": "A file that isn't JSON, a JSON of something else (an exported project, say), a future version or a report missing its fields are rejected with a reason, instead of showing an empty row or breaking the dashboard.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "vale el informe más reciente de cada estudiante",
+   "titulo_en": "Each student's latest report counts",
+   "referencia": "Papel del tutor: el tablero se revisa cada semana con lo último entregado || Tutor role: the dashboard is reviewed weekly with the latest submission",
+   "es": "Si «Ana Pérez» entrega el informe de la semana 2 y el de la semana 5, el tablero muestra solo el de la semana 5, aunque el nombre llegue con otras mayúsculas o espacios. Así la tabla tiene una fila por estudiante, ordenada por nombre.",
+   "en": "If “Ana Pérez” hands in her week 2 report and her week 5 report, the dashboard shows only week 5's, even if the name comes with other capitals or spaces. So the table has one row per student, sorted by name.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "ejercicios más fallados: los intentaron y no los aprueban",
+   "titulo_en": "Hardest exercises: tried and not passed",
+   "referencia": "Papel del tutor: decidir el encuentro «a partir del tablero (ejercicios más fallados)» || Tutor role: plan the session “from the dashboard (most-failed exercises)”",
+   "es": "Tres estudiantes: todos intentaron el ejercicio A y solo uno lo aprobó (tras 4 intentos); el B lo aprobaron todos a la primera; el C lo intentó uno sin aprobar. La lista pone primero A (2 sin aprobar), después C (1), y deja fuera B, que no cuesta. Un ejercicio que nadie intentó tampoco aparece: no se puede saber si cuesta.",
+   "en": "Three students: all tried exercise A and only one passed it (after 4 attempts); everyone passed B first time; one tried C without passing. The list puts A first (2 not passed), then C (1), and leaves out B, which isn't hard. An exercise nobody tried doesn't appear either: we can't tell whether it's hard.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "CSV del grupo listo para Excel en español y en inglés",
+   "titulo_en": "Group CSV ready for Excel in Spanish and English",
+   "referencia": "RFC 4180 (comillas dobles); Excel con configuración regional de Colombia: separador «;» y coma decimal || RFC 4180 (double quotes); Excel with Colombian regional settings: “;” separator and decimal comma",
+   "es": "El CSV empieza con BOM (para que Excel lea las tildes), tiene una cabecera y una fila por estudiante. En español separa con «;» y escribe la nota con coma (2,7); en inglés separa con «,» y usa punto. Un nombre con comillas o separadores va entre comillas dobles, así no corre las columnas. Un informe retocado queda marcado MODIFICADO.",
+   "en": "The CSV starts with a BOM (so Excel reads accents), has a header and one row per student. In Spanish it separates with “;” and writes the grade with a comma (2,7); in English it separates with “,” and uses a point. A name with quotes or separators goes in double quotes, so it doesn't shift the columns. A tampered report is flagged MODIFIED.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "nombre de archivo sin tildes ni espacios",
+   "titulo_en": "File name without accents or spaces",
+   "referencia": "regla del disco exFAT del proyecto (NFD/NFC) y nombres que Moodle conserva || the project's exFAT disk rule (NFD/NFC) and names Moodle keeps",
+   "es": "«María José Núñez» descarga informe_GM_Maria_Jose_Nunez_2026-12-01.json: sin tildes ni espacios, con la fecha. Así el archivo no cambia de nombre al pasar por Moodle o por un disco exFAT, y el tutor los ordena por estudiante.",
+   "en": "“María José Núñez” downloads informe_GM_Maria_Jose_Nunez_2026-12-01.json: no accents or spaces, with the date. So the file keeps its name through Moodle or an exFAT disk, and the tutor can sort them by student.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "microfono.polar",
+   "titulo_en": "microfono.polar: cardioid −6.02 dB at 90°",
+   "referencia": "g(θ) = A + B·cos θ, cardioide A = B = 0,5 || first-order polar patterns",
+   "es": "El cardioide a 90° da 0,5 de ganancia (−6,02 dB) y la figura 8 a 180° invierte la polaridad.",
+   "en": "The cardioid at 90° gives 0.5 gain (−6.02 dB) and the figure-8 at 180° flips polarity.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "microfono.curva",
+   "titulo_en": "microfono.curva: hypercardioid null at 109.47°",
+   "referencia": "θ₀ = arccos(−A/B); Q = 1/(A² + B²/3) || null angle and directivity factor",
+   "es": "La curva del hipercardioide tiene 72 puntos, nulo en 109,47° y factor de directividad 4 (6,02 dB).",
+   "en": "The hypercardioid curve has 72 points, a null at 109.47° and directivity factor 4 (6.02 dB).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "microfono.proximidad",
+   "titulo_en": "microfono.proximidad: bass boost weighted by B",
+   "referencia": "10·log10(1 + (B·c/(2π·f·r))²) || proximity effect of a pressure-gradient mic",
+   "es": "Un cardioide a 5 cm realza 14,9 dB a 100 Hz; a 35 cm queda por debajo de 6 dB; un omni no tiene efecto de proximidad.",
+   "en": "A cardioid at 5 cm boosts 14.9 dB at 100 Hz; at 35 cm it stays under 6 dB; an omni has no proximity effect.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "estudio.analizar",
+   "titulo_en": "estudio.analizar: direct sound, reflections and D/R",
+   "referencia": "Fuentes imagen de orden 1–2 (Allen y Berkley, 1979); ley 1/r || image-source method",
+   "es": "Con el micro a 30 cm apuntando a la fuente (ángulo 180°: hacia −x) la distancia es 0,3 m, el ángulo fuera de eje 0° y hay reflexiones de primer y segundo orden con retraso posterior al directo.",
+   "en": "With the mic 30 cm away aiming at the source (angle 180°: toward −x) the distance is 0.3 m, off-axis angle 0°, and first- and second-order reflections arrive after the direct sound.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "estudio.render",
+   "titulo_en": "estudio.render: the scene as audio",
+   "referencia": "Directo con SimuladorMicro + reflexiones + cola calibrada || direct + reflections + calibrated tail",
+   "es": "Renderiza la escena con audio mono y la cola de la sala (dura más que la fuente).",
+   "en": "Renders the scene as mono audio with the room tail (longer than the source).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "fase.analizar",
+   "titulo_en": "fase.analizar: comb filter and 3:1 rule",
+   "referencia": "Primera cancelación en 1/(2τ); τ = (d2 − d1)/c || comb filter of two mics",
+   "es": "Micros a 0,3 y 0,9 m: τ = 1,749 ms, primera cancelación 285,8 Hz, cumple la regla 3:1. Con ajuste_ms = τ el residual es 0 (retraso_ms es el residual; retraso_bruto_ms el acústico).",
+   "en": "Mics at 0.3 and 0.9 m: τ = 1.749 ms, first cancellation 285.8 Hz, 3:1 rule met. With ajuste_ms = τ the residual is 0 (retraso_ms is the residual; retraso_bruto_ms the acoustic one).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "fase.render",
+   "titulo_en": "fase.render: mic 1 and the sum",
+   "referencia": "L = micro 1, R = (m1 + m2)/(1 + g) || L = mic 1, R = normalised sum",
+   "es": "Devuelve estéreo: el micro 1 a la izquierda y la suma de los dos (con su filtro peine) a la derecha.",
+   "en": "Returns stereo: mic 1 on the left and the sum of both (with its comb filter) on the right.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "cadena.niveles",
+   "titulo_en": "cadena.niveles: gain staging",
+   "referencia": "dBu = 20·log10(V/0,7746); +4 dBu ↔ −18 dBFS; piso = EIN + ganancia ⊕ cuantización || gain staging",
+   "es": "Un dinámico de 2 mV/Pa a 80 dB SPL con 66 dB de ganancia en 16 bits no recorta y tiene SNR ≥ 55 dB (semana 3).",
+   "en": "A 2 mV/Pa dynamic mic at 80 dB SPL with 66 dB of gain at 16 bits doesn't clip and has SNR ≥ 55 dB (week 3).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "cadena.render",
+   "titulo_en": "cadena.render: hearing real clipping",
+   "referencia": "Recorte duro en +24 dBu y en 0 dBFS || hard clipping at +24 dBu and 0 dBFS",
+   "es": "Con 60 dB de ganancia la voz recorta de verdad en el preamplificador y el pico no pasa de 0 dBFS.",
+   "en": "With 60 dB of gain the vocal really clips in the preamp and the peak stays at or under 0 dBFS.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "digital.analizar",
+   "titulo_en": "digital.analizar: Nyquist, aliasing and bits",
+   "referencia": "f_alias = |f − fs·round(f/fs)|; SNR = 6,02·N + 1,76 dB || sampling and quantisation",
+   "es": "30 kHz muestreados a 44,1 kHz se pliegan a 14,1 kHz; 16 bits dan 98,09 dB y el dither TPDF (booleano) resta 4,77 dB.",
+   "en": "30 kHz sampled at 44.1 kHz folds to 14.1 kHz; 16 bits give 98.09 dB and TPDF dither (boolean) costs 4.77 dB.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "digital.render",
+   "titulo_en": "digital.render: measured SNR at 8 bits",
+   "referencia": "6,02·8 + 1,76 = 49,93 dB || theoretical SNR of 8-bit quantisation",
+   "es": "Un seno a 0 dBFS cuantizado a 8 bits mide 49,9 ± 1,5 dB de SNR.",
+   "en": "A 0 dBFS sine quantised to 8 bits measures 49.9 ± 1.5 dB SNR.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "sala.analizar",
+   "titulo_en": "sala.analizar: volume, RT60, modes",
+   "referencia": "Sabine RT60 = 0,161·V/A; modos de Rayleigh f = (c/2)·√((nx/L)²+…) || room acoustics",
+   "es": "Sala de 4 × 5 × 2,7 m: 54 m³, 6 bandas de RT60 y el primer modo axial del largo en 34,3 Hz. Acepta absorcion {piso, techo, paredes} o materiales por id.",
+   "en": "4 × 5 × 2.7 m room: 54 m³, 6 RT60 bands and the first axial length mode at 34.3 Hz. Takes absorcion {piso, techo, paredes} or materials by id.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "sala.render",
+   "titulo_en": "sala.render: the room's reverb",
+   "referencia": "FDN calibrada al RT60 por bandas || FDN tuned to the band RT60",
+   "es": "Renderiza una fuente en la sala en estéreo, con la cola.",
+   "en": "Renders a source in the room in stereo, with its tail.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "sala.materiales",
+   "titulo_en": "sala.materiales: absorption table",
+   "referencia": "Everest y Pohlmann; Owens Corning 703 || absorption coefficients",
+   "es": "La tabla trae 6 bandas por material e incluye los ids que usan las semanas (hormigon, ladrillo, yeso, madera, baldosa, vidrio, alfombra, cortina, panel_absorbente).",
+   "en": "The table has 6 bands per material and includes the ids the weeks use.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "latencia.calcular",
+   "titulo_en": "latencia.calcular: 256 samples at 48 kHz",
+   "referencia": "B/fs = 256/48 000 s = 5,33 ms || buffer latency",
+   "es": "Un búfer de 256 a 48 kHz tarda 5,33 ms; la ida y vuelta típica por USB es 13,17 ms («bien»).",
+   "en": "A 256-sample buffer at 48 kHz takes 5.33 ms; typical USB round trip is 13.17 ms (“bien”).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "edicion.tomas",
+   "titulo_en": "edicion.tomas: three takes with seeded errors",
+   "referencia": "Construcción de edicion.hpp: la nota j está limpia en la toma j mod n || seeded errors",
+   "es": "Con indice devuelve el audio de esa toma (pico −6 dBFS sin contar errores) y la lista de errores de las tres.",
+   "en": "With indice it returns that take's audio and the error list of all three.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "edicion.analizar",
+   "titulo_en": "edicion.analizar: clicks at the cuts",
+   "referencia": "Detector por segunda diferencia > 6 × RMS local || second-difference click detector",
+   "es": "Cortes secos dejan clics; los mismos cortes con fundido de 10 ms no dejan ninguno.",
+   "en": "Hard cuts leave clicks; the same cuts with 10 ms fades leave none.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "edicion.render",
+   "titulo_en": "edicion.render: the comp as audio",
+   "referencia": "Fundido cruzado lineal o de potencia || linear or equal-power crossfade",
+   "es": "El comp se renderiza con la duración de las tomas (8 s).",
+   "en": "The comp renders with the takes' length (8 s).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "dsp.canal",
+   "titulo_en": "dsp.canal: channel strip on an input",
+   "referencia": "Puerta → pasa altos → EQ → compresor (dsp.hpp, igual que el plugin GM Canal) || same DSP as the plugin",
+   "es": "La voz por un compresor −24 dB 4:1 muestra reducción de ganancia; la entrada llega por {a}.",
+   "en": "The vocal through a −24 dB 4:1 compressor shows gain reduction; the input arrives in {a}.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "dsp.curva_eq",
+   "titulo_en": "dsp.curva_eq: bell gain at centre = db",
+   "referencia": "Audio EQ Cookbook (RBJ) || RBJ biquads",
+   "es": "Una campana de +6 dB en 1 kHz da +6 dB en el punto más cercano a 1 kHz (200 puntos de 20 Hz a 20 kHz).",
+   "en": "A +6 dB bell at 1 kHz gives +6 dB at the point nearest 1 kHz (200 points from 20 Hz to 20 kHz).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "dsp.curva_comp",
+   "titulo_en": "dsp.curva_comp: static ratio",
+   "referencia": "y = T + (x − T)/R || compressor static curve",
+   "es": "Umbral −20, 4:1: −10 dB de entrada salen a −17,5 dB.",
+   "en": "Threshold −20, 4:1: −10 dB in gives −17.5 dB out.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "efectos.tempo",
+   "titulo_en": "efectos.tempo: quarter at 120 bpm = 500 ms",
+   "referencia": "negra = 60 000 / bpm || tempo-synced delay",
+   "es": "A 120 bpm la negra dura 500 ms y la corchea con puntillo 375 ms.",
+   "en": "At 120 bpm a quarter lasts 500 ms and a dotted eighth 375 ms.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "efectos.render",
+   "titulo_en": "efectos.render: delay and reverb with tail",
+   "referencia": "Retardo con realimentación + FDN 8 (dsp.hpp, plugin GM Espacio) || delay + FDN reverb",
+   "es": "La caja con retardo y reverb sale en estéreo y más larga que la fuente; segundos, semilla y bpm pueden ir dentro de params.",
+   "en": "The snare with delay and reverb comes out stereo and longer than the source; segundos, semilla and bpm may come inside params.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "oido.ensayo",
+   "titulo_en": "oido.ensayo: A/B rounds by seed",
+   "referencia": "Ensayo reproducible por semilla (PCG32) || seeded ear-training round",
+   "es": "Las partes a y b de la misma semilla tienen las mismas opciones y la misma respuesta correcta.",
+   "en": "Parts a and b of the same seed share options and correct answer.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "sintesis.fuente",
+   "titulo_en": "sintesis.fuente: deterministic by seed",
+   "referencia": "Huella FNV-1a de las muestras || FNV-1a hash of the samples",
+   "es": "La misma semilla da la misma huella; otra semilla da otra.",
+   "en": "Same seed gives the same hash; another seed gives another.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "sesion.multipista",
+   "titulo_en": "sesion.multipista: song stems and distant mic",
+   "referencia": "Pistas de la canción (La m–Fa–Do–Sol); micrófono lejano con retraso fraccionario || song stems",
+   "es": "La mezcla es estéreo; el bombo «fuera» (retraso_ms 0,875) llega 42 muestras más tarde y el aéreo 3,5 ms.",
+   "en": "The mix is stereo; the “outside” kick (retraso_ms 0.875) arrives 42 samples late and the overhead 3.5 ms.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "medir.sonoridad",
+   "titulo_en": "medir.sonoridad: LUFS, LRA, PLR",
+   "referencia": "ITU-R BS.1770-5; EBU Tech 3342 (LRA) || loudness metering",
+   "es": "La mezcla (en {a}) da LUFS integrados, LRA, PLR = pico real − integrado y momentáneo ≥ integrado.",
+   "en": "The mix (in {a}) gives integrated LUFS, LRA, PLR = true peak − integrated and momentary ≥ integrated.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "medir.correlacion",
+   "titulo_en": "medir.correlacion: stereo correlation",
+   "referencia": "r = ΣLR/√(ΣL²ΣR²) || stereo correlation",
+   "es": "La mezcla de prueba es casi mono (r > 0,5); un audio con R = −L da −1.",
+   "en": "The test mix is nearly mono (r > 0.5); audio with R = −L gives −1.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "medir.alinear",
+   "titulo_en": "medir.alinear: offset and polarity",
+   "referencia": "Máximo de |correlación cruzada|; signo = polaridad || cross-correlation",
+   "es": "Retrasar 12 ms con desplazar() da 576 muestras; invertir b da polaridad −1; corregir devuelve b alineado.",
+   "en": "Delaying 12 ms with desplazar() gives 576 samples; inverting b gives polarity −1; corregir returns b aligned.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "medir.normalizar",
+   "titulo_en": "medir.normalizar: −14 LUFS, −1 dBTP",
+   "referencia": "Ganancia + limitador de pico real (×4) || gain + true-peak limiter",
+   "es": "La mezcla queda a −14 ± 0,1 LUFS con pico real ≤ −1 dBTP.",
+   "en": "The mix ends at −14 ± 0.1 LUFS with true peak ≤ −1 dBTP.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "wav.escribir y wav.leer",
+   "titulo_en": "wav.escribir / wav.leer and the JS reader",
+   "referencia": "WAV PCM 16/24 y flotante 32 (RIFF/WAVE) || WAV round trip",
+   "es": "En 32 bits flotantes la ida y vuelta es exacta; el lector JS lee el WAV de 24 bits del núcleo con error < 1 paso de 24 bits.",
+   "en": "In 32-bit float the round trip is exact; the JS reader reads the core's 24-bit WAV with error < one 24-bit step.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "ops y errores",
+   "titulo_en": "ops lists every operation; errors don't throw",
+   "referencia": "Contrato de api_json.hpp || core JSON contract",
+   "es": "La lista de ops contiene las 33 operaciones; una op desconocida responde {ok:false} con error y error_en, sin lanzar.",
+   "en": "The ops list has the 33 operations; an unknown op answers {ok:false} with error and error_en, without throwing.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "renderSonido cubre todos los SonidoEscena",
+   "titulo_en": "renderSonido covers every SonidoEscena",
+   "referencia": "src/contenido/tipos.ts (SonidoEscena) || scene sound contract",
+   "es": "Cada forma de SonidoEscena (sintesis.fuente, estudio/fase/sala/digital/efectos.render con params, dsp.canal con instrumento y muestra) devuelve audio no vacío.",
+   "en": "Every SonidoEscena form returns non-empty audio.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "muestras y LEEME.json",
+   "titulo_en": "Samples and LEEME.json",
+   "referencia": "web/scripts/generar_muestras.mjs (sesion.multipista, semilla 2026) || generated samples",
+   "es": "Cada archivo de LEEME.json existe y es WAV de 48 kHz; los pares de micros miden 0,875 y 3,35 ms; mezcla_dinamica < −14 LUFS y mezcla_fuerte > −16 LUFS.",
+   "en": "Every file in LEEME.json exists as 48 kHz WAV; the mic pairs measure 0.875 and 3.35 ms; mezcla_dinamica < −14 LUFS and mezcla_fuerte > −16 LUFS.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "u01: existe y cumple el contrato y la tabla del PLAN",
+   "titulo_en": "Content structure: semanas 1–8 · u01: existe y cumple el contrato y la tabla del PLAN",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 1–8 · u01: existe y cumple el contrato y la tabla del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 1–8 · u01: existe y cumple el contrato y la tabla del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "u02: existe y cumple el contrato y la tabla del PLAN",
+   "titulo_en": "Content structure: semanas 1–8 · u02: existe y cumple el contrato y la tabla del PLAN",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 1–8 · u02: existe y cumple el contrato y la tabla del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 1–8 · u02: existe y cumple el contrato y la tabla del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "u03: existe y cumple el contrato y la tabla del PLAN",
+   "titulo_en": "Content structure: semanas 1–8 · u03: existe y cumple el contrato y la tabla del PLAN",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 1–8 · u03: existe y cumple el contrato y la tabla del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 1–8 · u03: existe y cumple el contrato y la tabla del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "u04: existe y cumple el contrato y la tabla del PLAN",
+   "titulo_en": "Content structure: semanas 1–8 · u04: existe y cumple el contrato y la tabla del PLAN",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 1–8 · u04: existe y cumple el contrato y la tabla del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 1–8 · u04: existe y cumple el contrato y la tabla del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "u05: existe y cumple el contrato y la tabla del PLAN",
+   "titulo_en": "Content structure: semanas 1–8 · u05: existe y cumple el contrato y la tabla del PLAN",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 1–8 · u05: existe y cumple el contrato y la tabla del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 1–8 · u05: existe y cumple el contrato y la tabla del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "u06: existe y cumple el contrato y la tabla del PLAN",
+   "titulo_en": "Content structure: semanas 1–8 · u06: existe y cumple el contrato y la tabla del PLAN",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 1–8 · u06: existe y cumple el contrato y la tabla del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 1–8 · u06: existe y cumple el contrato y la tabla del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "u07: existe y cumple el contrato y la tabla del PLAN",
+   "titulo_en": "Content structure: semanas 1–8 · u07: existe y cumple el contrato y la tabla del PLAN",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 1–8 · u07: existe y cumple el contrato y la tabla del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 1–8 · u07: existe y cumple el contrato y la tabla del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "u08: existe y cumple el contrato y la tabla del PLAN",
+   "titulo_en": "Content structure: semanas 1–8 · u08: existe y cumple el contrato y la tabla del PLAN",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 1–8 · u08: existe y cumple el contrato y la tabla del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 1–8 · u08: existe y cumple el contrato y la tabla del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u01_u08.test.ts",
+   "titulo_es": "los ids de ejercicio no se repiten entre semanas",
+   "titulo_en": "Content structure: semanas 1–8 · los ids de ejercicio no se repiten entre semanas",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 1–8 · los ids de ejercicio no se repiten entre semanas. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 1–8 · los ids de ejercicio no se repiten entre semanas. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "u09: existe y cumple el contrato y la tabla del PLAN",
+   "titulo_en": "Content structure: semanas 9–16 · u09: existe y cumple el contrato y la tabla del PLAN",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 9–16 · u09: existe y cumple el contrato y la tabla del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 9–16 · u09: existe y cumple el contrato y la tabla del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "u10: existe y cumple el contrato y la tabla del PLAN",
+   "titulo_en": "Content structure: semanas 9–16 · u10: existe y cumple el contrato y la tabla del PLAN",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 9–16 · u10: existe y cumple el contrato y la tabla del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 9–16 · u10: existe y cumple el contrato y la tabla del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "u11: existe y cumple el contrato y la tabla del PLAN",
+   "titulo_en": "Content structure: semanas 9–16 · u11: existe y cumple el contrato y la tabla del PLAN",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 9–16 · u11: existe y cumple el contrato y la tabla del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 9–16 · u11: existe y cumple el contrato y la tabla del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "u12: existe y cumple el contrato y la tabla del PLAN",
+   "titulo_en": "Content structure: semanas 9–16 · u12: existe y cumple el contrato y la tabla del PLAN",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 9–16 · u12: existe y cumple el contrato y la tabla del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 9–16 · u12: existe y cumple el contrato y la tabla del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "u13: existe y cumple el contrato y la tabla del PLAN",
+   "titulo_en": "Content structure: semanas 9–16 · u13: existe y cumple el contrato y la tabla del PLAN",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 9–16 · u13: existe y cumple el contrato y la tabla del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 9–16 · u13: existe y cumple el contrato y la tabla del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "u14: existe y cumple el contrato y la tabla del PLAN",
+   "titulo_en": "Content structure: semanas 9–16 · u14: existe y cumple el contrato y la tabla del PLAN",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 9–16 · u14: existe y cumple el contrato y la tabla del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 9–16 · u14: existe y cumple el contrato y la tabla del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "u15: existe y cumple el contrato y la tabla del PLAN",
+   "titulo_en": "Content structure: semanas 9–16 · u15: existe y cumple el contrato y la tabla del PLAN",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 9–16 · u15: existe y cumple el contrato y la tabla del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 9–16 · u15: existe y cumple el contrato y la tabla del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "u16: existe y cumple el contrato y la tabla del PLAN",
+   "titulo_en": "Content structure: semanas 9–16 · u16: existe y cumple el contrato y la tabla del PLAN",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 9–16 · u16: existe y cumple el contrato y la tabla del PLAN. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 9–16 · u16: existe y cumple el contrato y la tabla del PLAN. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  },
+  {
+   "archivo": "src/contenido/unidades/validar_u09_u16.test.ts",
+   "titulo_es": "los ids de ejercicio no se repiten entre semanas",
+   "titulo_en": "Content structure: semanas 9–16 · los ids de ejercicio no se repiten entre semanas",
+   "referencia": "PLAN.md, tabla «Semanas» (semana, unidad del PIAA, laboratorio principal, RA) y src/contenido/tipos.ts (contrato y catálogo CRITERIOS) || PLAN.md “Semanas” table (week, PIAA unit, main lab, RA) and src/contenido/tipos.ts (contract and CRITERIOS catalogue)",
+   "es": "Revisa la estructura del contenido: semanas 9–16 · los ids de ejercicio no se repiten entre semanas. Si una semana no cumpliera el contrato, la web, los verificadores o los videos fallarían al leerla.",
+   "en": "Checks the content structure: semanas 9–16 · los ids de ejercicio no se repiten entre semanas. If a week broke the contract, the web, the checkers or the videos would fail when reading it.",
+   "ok": true
+  }
+ ]
+}

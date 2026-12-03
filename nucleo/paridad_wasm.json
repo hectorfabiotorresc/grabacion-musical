@@ -1,0 +1,376 @@
+{
+ "fecha": "2026-12-02T20:04:55.381Z",
+ "total": 41,
+ "fallos": 0,
+ "pruebas": [
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "polar_hiper",
+   "que": "La op microfono.polar responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "curva_super",
+   "que": "La op microfono.curva responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "proximidad_figura8",
+   "que": "La op microfono.proximidad responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "microfono_error",
+   "que": "La op microfono.polar responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "estudio_analizar",
+   "que": "La op estudio.analizar responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "estudio_render",
+   "que": "La op estudio.render responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 36fdd1447bc2b765)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "fase_analizar",
+   "que": "La op fase.analizar responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "fase_render",
+   "que": "La op fase.render responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 1b865720a1225c44)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "cadena_niveles",
+   "que": "La op cadena.niveles responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "cadena_render_recorte",
+   "que": "La op cadena.render responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 81d6d7aa1f72442e)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "digital_analizar",
+   "que": "La op digital.analizar responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "digital_render_alias",
+   "que": "La op digital.render responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio e6b1e1d4f266c3ad)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "sala_analizar",
+   "que": "La op sala.analizar responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "sala_render",
+   "que": "La op sala.render responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio adb8efcb063a7ff5)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "sala_materiales",
+   "que": "La op sala.materiales responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "latencia",
+   "que": "La op latencia.calcular responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "edicion_tomas",
+   "que": "La op edicion.tomas responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio f1a066ed6d43ef14)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "edicion_analizar",
+   "que": "La op edicion.analizar responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "edicion_render",
+   "que": "La op edicion.render responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio b7d754d3538d51f0)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "dsp_canal",
+   "que": "La op dsp.canal responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 6f4961ae43cf8bf0)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "dsp_canal_entrada",
+   "que": "La op dsp.canal responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 0b26fab24f297cfd)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "curva_eq",
+   "que": "La op dsp.curva_eq responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "curva_comp",
+   "que": "La op dsp.curva_comp responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "tempo",
+   "que": "La op efectos.tempo responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "efectos_render",
+   "que": "La op efectos.render responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio a058a2a8dc37501e)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "oido_eq",
+   "que": "La op oido.ensayo responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 1814c978a6556a67)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "oido_polaridad",
+   "que": "La op oido.ensayo responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 661a46d6e8069848)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "fuente_guitarra",
+   "que": "La op sintesis.fuente responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio dde0e0191265859a)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "fuente_piano",
+   "que": "La op sintesis.fuente responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 8bedd5bb78533f2e)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "sesion_voz",
+   "que": "La op sesion.multipista responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 6d100242d33eea65)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "sesion_mezcla",
+   "que": "La op sesion.multipista responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 6c7a5d81d26ed55c)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "sesion_micro_lejano",
+   "que": "La op sesion.multipista responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio be9748a266723f9d)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "sonoridad_mezcla",
+   "que": "La op medir.sonoridad responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "sonoridad_voz",
+   "que": "La op medir.sonoridad responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "correlacion",
+   "que": "La op medir.correlacion responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "alinear",
+   "que": "La op medir.alinear responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "alinear_corregir",
+   "que": "La op medir.alinear responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio db6b1f22020dd2a2)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "normalizar_14",
+   "que": "La op medir.normalizar responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio bde4601a57d7cf30)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "normalizar_9_limitador",
+   "que": "La op medir.normalizar responde el mismo JSON en C++ nativo y en WebAssembly (huella del audio 7e53e5c95a79f9b3)",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "wav_escribir",
+   "que": "La op wav.escribir responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "paridad_wasm",
+   "nombre": "ops",
+   "que": "La op ops responde el mismo JSON en C++ nativo y en WebAssembly",
+   "referencia": "Salida de `nucleo/bin/gm llamar` (clang nativo, -O2) comparada carácter por carácter con gm.wasm (wasm32, -O3)",
+   "porque": "La web, los videos (gm llamar) y las pruebas deben ver exactamente los mismos números y el mismo audio",
+   "ok": true,
+   "comprobaciones": 1
+  }
+ ]
+}
