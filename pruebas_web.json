@@ -1,7 +1,7 @@
 {
- "fecha": "2026-12-02T20:23:34.705Z",
+ "fecha": "2026-12-04T11:17:26.328Z",
  "total": 107,
- "fallos": 1,
+ "fallos": 0,
  "pruebas": [
   {
    "archivo": "pruebas/cobertura.test.ts",
@@ -101,15 +101,6 @@
    "es": "Elegir supercardioide cumple si se aceptan supercardioide o hipercardioide, y omni no. 48 000 Hz y 24 bits cumple la configuración pedida; 44 100 Hz y 24 bits no, y el detalle dice qué se tiene y qué se pide.",
    "en": "Choosing supercardioid passes if super- or hypercardioid are accepted, and omni doesn't. 48,000 Hz and 24 bits meets the requested setup; 44,100 Hz and 24 bits doesn't, and the detail says what you have and what's requested.",
    "ok": true
-  },
-  {
-   "archivo": "pruebas/criterios_a.test.ts",
-   "titulo_es": "sin el núcleo, ningún criterio acústico se da por cumplido y el detalle lo dice",
-   "titulo_en": "sin el núcleo, ningún criterio acústico se da por cumplido y el detalle lo dice",
-   "referencia": "",
-   "es": "",
-   "en": "",
-   "ok": false
   },
   {
    "archivo": "pruebas/criterios_a.test.ts",
@@ -802,6 +793,15 @@
    "referencia": "web/scripts/generar_muestras.mjs (sesion.multipista, semilla 2026) || generated samples",
    "es": "Cada archivo de LEEME.json existe y es WAV de 48 kHz; los pares de micros miden 0,875 y 3,35 ms; mezcla_dinamica < −14 LUFS y mezcla_fuerte > −16 LUFS.",
    "en": "Every file in LEEME.json exists as 48 kHz WAV; the mic pairs measure 0.875 and 3.35 ms; mezcla_dinamica < −14 LUFS and mezcla_fuerte > −16 LUFS.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/narracion.test.ts",
+   "titulo_es": "cada explicación en inglés tiene su clip de voz y dura lo que se tarda en leerla",
+   "titulo_en": "Every English explanation has its voice clip, as long as it takes to read it",
+   "referencia": "plataformas.py (TSPM_Narracion_voz_profesor_EN): un clip por texto, clave FNV-1a; ritmo de lectura en voz alta, 8 a 24 caracteres por segundo || plataformas.py (TSPM_Narracion_voz_profesor_EN): one clip per text, FNV-1a key; reading-aloud pace, 8 to 24 characters per second",
+   "es": "La explicación busca la voz por la huella de su texto. Si alguien cambia una frase y no genera el clip nuevo, ese paso queda mudo; esta prueba lo avisa. También revisa que la duración corresponda al largo del texto: un clip cortado o con un silencio largo se sale de 5 a 28 caracteres por segundo (margen amplio porque números y fórmulas se leen con más palabras de las que se escriben).",
+   "en": "The explanation finds its voice by the fingerprint of its text. If someone edits a sentence without generating the new clip, that step goes silent; this test reports it. It also checks that the length matches the text: a truncated clip or one with a long silence falls outside 5 to 28 characters per second (a wide margin, because numbers and formulas are read with more words than they are written with).",
    "ok": true
   },
   {
