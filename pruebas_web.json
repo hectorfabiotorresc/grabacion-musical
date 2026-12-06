@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-04T11:17:26.328Z",
+ "fecha": "2026-12-05T19:55:53.320Z",
  "total": 107,
  "fallos": 0,
  "pruebas": [
@@ -162,7 +162,7 @@
    "titulo_en": "The “sala” lab materials are documented for the core",
    "referencia": "PLAN.md: sala.analizar acepta materiales:{piso, techo, paredes} || PLAN.md: sala.analizar accepts materiales",
    "es": "Cada material que el estudiante puede elegir (hormigón, ladrillo, yeso, madera, baldosa, vidrio, alfombra, cortina, panel absorbente) es un id en minúsculas sin espacios, el formato de los ids del núcleo; así sala.analizar los reconoce sin traducción.",
-   "en": "Every material the student can choose (concrete, brick, plaster, wood, tile, glass, carpet, curtain, absorber panel) is a lowercase id without spaces, the core's id format, so sala.analizar recognises them without translation.",
+   "en": "Every material the student can choose (concrete, brick, plaster, wood, tile, glass, carpet, curtain, absorber panel) is a lowercase id without spaces, the core's id format, so sala.analizar recognizes them without translation.",
    "ok": true
   },
   {
@@ -547,7 +547,7 @@
    "archivo": "pruebas/motor.test.ts",
    "titulo_es": "fase.render",
    "titulo_en": "fase.render: mic 1 and the sum",
-   "referencia": "L = micro 1, R = (m1 + m2)/(1 + g) || L = mic 1, R = normalised sum",
+   "referencia": "L = micro 1, R = (m1 + m2)/(1 + g) || L = mic 1, R = normalized sum",
    "es": "Devuelve estéreo: el micro 1 a la izquierda y la suma de los dos (con su filtro peine) a la derecha.",
    "en": "Returns stereo: mic 1 on the left and the sum of both (with its comb filter) on the right.",
    "ok": true
@@ -574,7 +574,7 @@
    "archivo": "pruebas/motor.test.ts",
    "titulo_es": "digital.analizar",
    "titulo_en": "digital.analizar: Nyquist, aliasing and bits",
-   "referencia": "f_alias = |f − fs·round(f/fs)|; SNR = 6,02·N + 1,76 dB || sampling and quantisation",
+   "referencia": "f_alias = |f − fs·round(f/fs)|; SNR = 6,02·N + 1,76 dB || sampling and quantization",
    "es": "30 kHz muestreados a 44,1 kHz se pliegan a 14,1 kHz; 16 bits dan 98,09 dB y el dither TPDF (booleano) resta 4,77 dB.",
    "en": "30 kHz sampled at 44.1 kHz folds to 14.1 kHz; 16 bits give 98.09 dB and TPDF dither (boolean) costs 4.77 dB.",
    "ok": true
@@ -583,9 +583,9 @@
    "archivo": "pruebas/motor.test.ts",
    "titulo_es": "digital.render",
    "titulo_en": "digital.render: measured SNR at 8 bits",
-   "referencia": "6,02·8 + 1,76 = 49,93 dB || theoretical SNR of 8-bit quantisation",
+   "referencia": "6,02·8 + 1,76 = 49,93 dB || theoretical SNR of 8-bit quantization",
    "es": "Un seno a 0 dBFS cuantizado a 8 bits mide 49,9 ± 1,5 dB de SNR.",
-   "en": "A 0 dBFS sine quantised to 8 bits measures 49.9 ± 1.5 dB SNR.",
+   "en": "A 0 dBFS sine quantized to 8 bits measures 49.9 ± 1.5 dB SNR.",
    "ok": true
   },
   {
@@ -663,7 +663,7 @@
   {
    "archivo": "pruebas/motor.test.ts",
    "titulo_es": "dsp.curva_eq",
-   "titulo_en": "dsp.curva_eq: bell gain at centre = db",
+   "titulo_en": "dsp.curva_eq: bell gain at center = db",
    "referencia": "Audio EQ Cookbook (RBJ) || RBJ biquads",
    "es": "Una campana de +6 dB en 1 kHz da +6 dB en el punto más cercano a 1 kHz (200 puntos de 20 Hz a 20 kHz).",
    "en": "A +6 dB bell at 1 kHz gives +6 dB at the point nearest 1 kHz (200 points from 20 Hz to 20 kHz).",
