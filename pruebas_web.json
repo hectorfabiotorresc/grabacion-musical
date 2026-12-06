@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-05T19:55:53.320Z",
- "total": 107,
+ "fecha": "2026-12-06T17:13:29.893Z",
+ "total": 126,
  "fallos": 0,
  "pruebas": [
   {
@@ -793,6 +793,177 @@
    "referencia": "web/scripts/generar_muestras.mjs (sesion.multipista, semilla 2026) || generated samples",
    "es": "Cada archivo de LEEME.json existe y es WAV de 48 kHz; los pares de micros miden 0,875 y 3,35 ms; mezcla_dinamica < −14 LUFS y mezcla_fuerte > −16 LUFS.",
    "en": "Every file in LEEME.json exists as 48 kHz WAV; the mic pairs measure 0.875 and 3.35 ms; mezcla_dinamica < −14 LUFS and mezcla_fuerte > −16 LUFS.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "el motor de escenas, el reproductor de los laboratorios y los clics comparten un único AudioContext",
+   "titulo_en": "Scene engine, lab player and click test share one single AudioContext",
+   "referencia": "Web Audio API (W3C), AudioContext; límite de contextos simultáneos de Safari en iOS || Web Audio API (W3C), AudioContext; Safari on iOS limits simultaneous contexts",
+   "es": "Antes había tres AudioContext (motor.ts, reproductor.ts y la prueba de golpes). iOS admite pocos a la vez y cada uno se desbloquea por separado con un toque: uno podía sonar y otro quedarse mudo. Ahora los tres piden el mismo a audio_comun.ts.",
+   "en": "There used to be three AudioContexts (motor.ts, reproductor.ts and the tap test). iOS allows only a few at once and each is unlocked separately by a tap: one could play while another stayed silent. Now all three ask audio_comun.ts for the same one.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "empezar un sonido calla al otro reproductor: nunca suenan dos a la vez",
+   "titulo_en": "Starting one sound silences the other player: never two at once",
+   "referencia": "Informe del profesor: «sonidos encima de otros» en tabletas y teléfonos || Professor's report: “oversounds” on tablets and phones",
+   "es": "El reproductor de los laboratorios callaba al motor de escenas, pero no al revés: el botón ▶ de una escena sonaba encima del laboratorio o de la explicación. Ahora cada fuente se registra y la que empieza calla a las demás.",
+   "en": "The lab player silenced the scene engine, but not the other way round: a scene's ▶ button played on top of the lab or the explanation. Now every source registers itself and the one that starts silences the rest.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "la explicación se pausa cuando empieza otro sonido, pero no cuando suena su propia escena",
+   "titulo_en": "The explanation pauses when another sound starts, but not for its own scene sound",
+   "referencia": "src/ui/Explicacion.tsx: fuente «explicacion» en el registro de audio_comun.ts || src/ui/Explicacion.tsx: “explicacion” source in the audio_comun.ts registry",
+   "es": "La voz del profesor es un <audio> aparte: nada la paraba cuando el estudiante tocaba ▶ en una escena o en un laboratorio, y sonaban la voz y el ejemplo a la vez. La explicación se registra como fuente: se pausa (con su voz) si otro empieza, y no se pausa por el sonido que ella misma dirige.",
+   "en": "The professor's voice is a separate <audio>: nothing stopped it when the student tapped ▶ on a scene or a lab, so voice and example played together. The explanation registers as a source: it pauses (with its voice) when something else starts, and does not pause for the sound it drives itself.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "al cambiar de página o bloquear el teléfono se calla todo, incluidos los bucles",
+   "titulo_en": "Changing page or locking the phone silences everything, loops included",
+   "referencia": "Page Visibility API (visibilitychange, hidden) y evento pagehide || Page Visibility API (visibilitychange, hidden) and the pagehide event",
+   "es": "En Android un bucle seguía sonando con la pantalla bloqueada o en otra aplicación. La web escucha visibilitychange y pagehide y calla todas las fuentes; al volver, el contexto se reanuda con el siguiente toque.",
+   "en": "On Android a loop kept playing with the screen locked or in another app. The site listens to visibilitychange and pagehide and silences every source; on return, the context resumes on the next tap.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "un contexto suspendido o interrumpido (iOS) se reanuda; Safari antiguo usa webkitAudioContext",
+   "titulo_en": "A suspended or interrupted context (iOS) is resumed; old Safari uses webkitAudioContext",
+   "referencia": "AudioContextState: suspended, running, closed e «interrupted» (WebKit); webkitAudioContext antes de Safari 14.1 || AudioContextState: suspended, running, closed and “interrupted” (WebKit); webkitAudioContext before Safari 14.1",
+   "es": "El código solo reanudaba el estado «suspended». Después de una llamada o de bloquear el iPhone el contexto queda «interrupted» y nada volvía a sonar hasta recargar. También se prueba el nombre antiguo del constructor y la sesión de audio «playback» (interruptor de silencio del iPhone).",
+   "en": "The code only resumed the “suspended” state. After a call or locking the iPhone the context is “interrupted” and nothing played again until reload. The old constructor name and the “playback” audio session (iPhone silent switch) are checked too.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "un audio con una frecuencia que el navegador no admite se remuestrea para escucharlo",
+   "titulo_en": "Audio at a sample rate the browser rejects is resampled for listening",
+   "referencia": "BaseAudioContext.createBuffer: NotSupportedError fuera del rango admitido (Safari: 22 050–96 000 Hz en versiones anteriores) || BaseAudioContext.createBuffer: NotSupportedError outside the supported range",
+   "es": "Un WAV a 192 kHz o a 8 kHz hacía fallar createBuffer en Safari y el botón ▶ no hacía nada. Ahora se remuestrea (solo para escuchar; las mediciones usan el audio original).",
+   "en": "A 192 kHz or 8 kHz WAV made createBuffer throw in Safari and the ▶ button did nothing. Now it is resampled (for listening only; measurements use the original audio).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "si se pausa mientras el audio se prepara, ya no arranca",
+   "titulo_en": "If paused while the audio is being prepared, it no longer starts",
+   "referencia": "src/ui/Explicacion.tsx y reproductor.tocarLuego: contador de turnos || src/ui/Explicacion.tsx and reproductor.tocarLuego: turn counter",
+   "es": "La explicación esperaba el render del núcleo y luego tocaba en bucle. En un teléfono el render tarda: si el estudiante pausaba o cambiaba de paso antes, el sonido arrancaba DESPUÉS de la pausa y seguía en bucle sin botón para pararlo.",
+   "en": "The explanation awaited the core's render and then played in a loop. On a phone the render is slow: if the student paused or changed step first, the sound started AFTER the pause and kept looping with no button to stop it.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "dos toques seguidos no dejan dos copias: solo suena el último pedido",
+   "titulo_en": "Two quick taps do not leave two copies: only the last request plays",
+   "referencia": "Patrón «último pedido gana» con contador de generación || “Last request wins” pattern with a generation counter",
+   "es": "Con dos pasos seguidos, el sonido del primero podía llegar después del segundo. Solo debe arrancar el último pedido; el que llega tarde se descarta.",
+   "en": "With two steps in a row, the first step's sound could arrive after the second. Only the last request may start; the late one is dropped.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "si se cambia de página mientras se prepara, no suena en la página nueva",
+   "titulo_en": "If the page changes while preparing, nothing plays on the new page",
+   "referencia": "App.tsx: hashchange → silenciarTodo() || App.tsx: hashchange → silenciarTodo()",
+   "es": "silenciarTodo paraba lo que sonaba, pero no lo que estaba por sonar: un render pendiente arrancaba en la página siguiente, donde ya no hay botón para pararlo.",
+   "en": "silenciarTodo stopped what was playing, but not what was about to play: a pending render started on the next page, where there is no button left to stop it.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "el botón ▶ de una escena tocado dos veces seguidas no deja el sonido duplicado ni huérfano",
+   "titulo_en": "A scene's ▶ button tapped twice in a row leaves no duplicated or orphan sound",
+   "referencia": "src/escenas/nucleo_gm.ts: alternarSonido con el núcleo C++ real || src/escenas/nucleo_gm.ts: alternarSonido with the real C++ core",
+   "es": "Se renderiza con el núcleo de verdad. Dos toques antes de que termine el render deben dejar una sola fuente sonando; y si otro sonido empieza mientras tanto (un laboratorio), el de la escena ya no arranca encima.",
+   "en": "It renders with the real core. Two taps before the render finishes must leave a single source playing; and if another sound starts meanwhile (a lab), the scene's sound no longer starts on top.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "los turnos: pedir anula los anteriores y anular los anula todos",
+   "titulo_en": "Turns: asking for one cancels the earlier ones, and cancel voids them all",
+   "referencia": "src/motor/audio_comun.ts: crearTurnos() || src/motor/audio_comun.ts: crearTurnos()",
+   "es": "Es la pieza que usan todos los arranques asíncronos: un contador que dice si un pedido sigue siendo el último.",
+   "en": "This is the piece every async start relies on: a counter that tells whether a request is still the latest.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "mientras la voz carga o habla, el reloj no se adelanta: el sonido de la escena no entra encima",
+   "titulo_en": "While the voice loads or speaks the clock does not run ahead: the scene sound cannot start on top",
+   "referencia": "src/ui/narracion.ts: relojConVoz; el sonido de la escena empieza en voz + 0,5 s || src/ui/narracion.ts: relojConVoz; the scene sound starts at voice + 0.5 s",
+   "es": "El reloj de la explicación era el de pared: con red lenta el clip de voz empezaba tarde y el sonido de la escena arrancaba cuando el profesor seguía hablando. Ahora, hasta que el clip termina, el reloj es el tiempo del propio clip.",
+   "en": "The explanation clock was wall time: on a slow network the voice clip started late and the scene sound began while the professor was still talking. Now, until the clip ends, the clock is the clip's own time.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "si el navegador bloquea la voz o el clip no carga, se avisa; una pausa propia no es un error",
+   "titulo_en": "If the browser blocks the voice or the clip fails to load, it is reported; our own pause is not an error",
+   "referencia": "HTMLMediaElement.play(): la promesa rechaza con NotAllowedError, AbortError o NotSupportedError || HTMLMediaElement.play(): the promise rejects with NotAllowedError, AbortError or NotSupportedError",
+   "es": "El código hacía play().catch(() => undefined): en el teléfono la voz podía no sonar y la explicación seguía muda. Ahora NotAllowedError pausa y pide otro toque, un fallo de carga lo dice con reintento, y AbortError (lo pausamos nosotros) se ignora.",
+   "en": "The code did play().catch(() => undefined): on a phone the voice could fail and the explanation went on silently. Now NotAllowedError pauses and asks for another tap, a load failure says so with a retry, and AbortError (our own pause) is ignored.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "el selector acepta tipos MIME y extensiones, tiene un botón visible y dice el límite",
+   "titulo_en": "The picker accepts MIME types and extensions, has a visible button and states the limit",
+   "referencia": "HTML: input type=file, atributo accept; comportamiento de Archivos en iOS y del selector de Android || HTML: input type=file, accept attribute; behaviour of iOS Files and the Android picker",
+   "es": "Con accept=\".wav\" algunos selectores de Android no muestran los WAV y con solo el tipo MIME iOS los deja en gris. El selector lleva las dos cosas, un botón (no solo «suelta aquí», que en una pantalla táctil no existe) y la nota con el tamaño máximo.",
+   "en": "With accept=\".wav\" some Android pickers hide WAV files, and with the MIME type alone iOS greys them out. The picker carries both, a button (not just “drop here”, which does not exist on a touch screen) and the note with the size limit.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "un WAV se reconoce por su contenido aunque llegue sin extensión y sin tipo MIME (iOS, Android)",
+   "titulo_en": "A WAV is recognised by its content even with no extension and no MIME type (iOS, Android)",
+   "referencia": "RIFF/WAVE (Microsoft/IBM Multimedia Programming Interface, 1991); File.type vacío en iOS || RIFF/WAVE (Microsoft/IBM Multimedia Programming Interface, 1991); empty File.type on iOS",
+   "es": "La carga rechazaba por la extensión del nombre. iOS entrega File.type vacío y algunos proveedores de Android (Drive, Descargas) dan nombres sin extensión: el WAV bueno del estudiante salía como «formato no admitido». Ahora se miran los primeros bytes.",
+   "en": "Loading rejected files by the name's extension. iOS gives an empty File.type and some Android providers (Drive, Downloads) give names with no extension: the student's good WAV came out as “unsupported format”. Now the first bytes are checked.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "lo que no es WAV se rechaza diciendo qué es, aunque se llame .wav; y nunca lanza",
+   "titulo_en": "What is not a WAV is rejected naming what it is, even if called .wav; and it never throws",
+   "referencia": "Firmas de archivo: ID3/MPEG, ftyp (MP4/M4A), OggS, fLaC, FORM/AIFF, RF64 || File signatures: ID3/MPEG, ftyp (MP4/M4A), OggS, fLaC, FORM/AIFF, RF64",
+   "es": "Una nota de voz del teléfono es M4A aunque se renombre a .wav. El mensaje dice qué formato es y qué hacer, en los dos idiomas. Los fallos de lectura (archivo en la nube sin descargar) y de memoria vuelven como error visible: antes eran una promesa rechazada que nadie mostraba.",
+   "en": "A phone voice memo is M4A even if renamed to .wav. The message says which format it is and what to do, in both languages. Read failures (a cloud file not downloaded) and memory failures come back as a visible error: before, they were a rejected promise nobody showed.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "un archivo más grande que el límite del dispositivo no se intenta abrir y se dice por qué",
+   "titulo_en": "A file over the device limit is not opened, and the reason is given",
+   "referencia": "Memoria de una pestaña en Safari de iOS; WAV de 48 kHz, 24 bits, estéreo ≈ 17 MB por minuto || Tab memory in Safari on iOS; 48 kHz, 24-bit stereo WAV ≈ 17 MB per minute",
+   "es": "Decodificar un WAV largo copia el audio varias veces (bytes, Float32 y la memoria del núcleo): en un teléfono la página se recargaba sola y se perdía el trabajo. Hay un límite (120 MB en pantallas táctiles, 500 MB en computador) y el mensaje dice el tamaño y qué hacer.",
+   "en": "Decoding a long WAV copies the audio several times (bytes, Float32 and the core's memory): on a phone the page reloaded by itself and the work was lost. There is a limit (120 MB on touch screens, 500 MB on a computer) and the message gives the size and what to do.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "las misiones del mapa que piden un atajo de teclado tienen ese atajo en pantalla",
+   "titulo_en": "Map missions that ask for a keyboard shortcut offer that shortcut on screen",
+   "referencia": "src/herramientas/mapa/index.tsx: MISIONES con «tecla» y ATAJOS_EN_PANTALLA || src/herramientas/mapa/index.tsx: MISIONES with “tecla” and ATAJOS_EN_PANTALLA",
+   "es": "Dos misiones solo se cumplían pulsando Shift+2 o Shift+Enter: en un teléfono o una tableta sin teclado el recorrido no se podía terminar. Ahora el atajo se elige entre varios en pantalla (con distractores, para que siga siendo una pregunta).",
+   "en": "Two missions could only be completed by pressing Shift+2 or Shift+Enter: on a phone or tablet with no keyboard the tour could not be finished. Now the shortcut is chosen among several on screen (with distractors, so it is still a question).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "el código no usa «lookbehind» en expresiones regulares y los estilos traen las reglas táctiles",
+   "titulo_en": "The code uses no regex lookbehind and the stylesheet carries the touch rules",
+   "referencia": "Safari anterior a 16.4 no admite (?<= ni (?<! y la página entera no carga; CSS: touch-action, @media (pointer: coarse) || Safari before 16.4 lacks (?<= and (?<! and the whole page fails to load; CSS: touch-action, @media (pointer: coarse)",
+   "es": "Un solo «lookbehind» deja la web en blanco en iPhones y iPads sin actualizar. Además se revisa que la hoja de estilos conserve las reglas de toque: objetivos de 44 px, sin zoom al enfocar campos y sin selección por pulsación larga en los botones.",
+   "en": "A single lookbehind leaves the site blank on non-updated iPhones and iPads. The stylesheet is also checked to keep the touch rules: 44 px targets, no zoom when focusing fields and no long-press selection on buttons.",
    "ok": true
   },
   {
