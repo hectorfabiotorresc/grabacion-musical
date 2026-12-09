@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-06T17:13:29.893Z",
- "total": 126,
+ "fecha": "2026-12-09T00:20:44.068Z",
+ "total": 128,
  "fallos": 0,
  "pruebas": [
   {
@@ -973,6 +973,24 @@
    "referencia": "plataformas.py (TSPM_Narracion_voz_profesor_EN): un clip por texto, clave FNV-1a; ritmo de lectura en voz alta, 8 a 24 caracteres por segundo || plataformas.py (TSPM_Narracion_voz_profesor_EN): one clip per text, FNV-1a key; reading-aloud pace, 8 to 24 characters per second",
    "es": "La explicación busca la voz por la huella de su texto. Si alguien cambia una frase y no genera el clip nuevo, ese paso queda mudo; esta prueba lo avisa. También revisa que la duración corresponda al largo del texto: un clip cortado o con un silencio largo se sale de 5 a 28 caracteres por segundo (margen amplio porque números y fórmulas se leen con más palabras de las que se escriben).",
    "en": "The explanation finds its voice by the fingerprint of its text. If someone edits a sentence without generating the new clip, that step goes silent; this test reports it. It also checks that the length matches the text: a truncated clip or one with a long silence falls outside 5 to 28 characters per second (a wide margin, because numbers and formulas are read with more words than they are written with).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/sin_wasm.test.ts",
+   "titulo_es": "la copia en JavaScript corresponde a este gm.wasm y responde el mismo JSON y el mismo audio",
+   "titulo_en": "The JavaScript copy matches this gm.wasm and returns the same JSON and the same audio",
+   "referencia": "public/nucleo/gm_js.js (herramientas/sin_wasm/wasm_a_js.mjs, binaryen wasm2js) frente a public/nucleo/gm.wasm; huella = tamaño + FNV-1a de los bytes; audio comparado muestra por muestra || public/nucleo/gm_js.js (herramientas/sin_wasm/wasm_a_js.mjs, binaryen wasm2js) versus public/nucleo/gm.wasm; fingerprint = size + FNV-1a of the bytes; audio compared sample by sample",
+   "es": "En un iPhone con Modo de aislamiento no existe WebAssembly y el núcleo no cargaba: las herramientas se quedaban esperando. Ahora, en un ámbito sin WebAssembly, sin_wasm.js reconoce los bytes de gm.wasm por su huella y usa la copia en JavaScript del mismo C++. Si alguien recompila el núcleo sin regenerar la copia, la huella no coincide y esta prueba falla. Patrones polares, curvas, efecto de proximidad, fase entre dos micrófonos y los renders de voz, caja y batería deben dar el mismo texto JSON y las mismas muestras, bit a bit.",
+   "en": "On an iPhone in Lockdown Mode there is no WebAssembly and the core did not load: the tools kept waiting. Now, in a scope without WebAssembly, sin_wasm.js recognises the bytes of gm.wasm by their fingerprint and uses the JavaScript copy of the same C++. If someone recompiles the core without regenerating the copy, the fingerprint does not match and this test fails. Polar patterns, curves, proximity effect, phase between two mics and the voice, snare and drum renders must give the same JSON text and the same samples, bit for bit.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/sin_wasm.test.ts",
+   "titulo_es": "la interfaz descarga el respaldo solo si falta WebAssembly, antes de instanciar el núcleo, y avisa",
+   "titulo_en": "The interface downloads the fallback only if WebAssembly is missing, before instantiating the core, and warns",
+   "referencia": "Lectura de src/motor/nucleo.ts, src/motor/sin_wasm.ts y src/main.tsx; public/nucleo/sin_wasm.js ejecutado en un ámbito que sí tiene WebAssembly || Reading src/motor/nucleo.ts, src/motor/sin_wasm.ts and src/main.tsx; public/nucleo/sin_wasm.js run in a scope that has WebAssembly",
+   "es": "La copia en JavaScript pesa unos 3 MB: solo debe bajar en los navegadores sin WebAssembly. cargarNucleo prepara el respaldo justo antes de instanciar gm.wasm; en un navegador normal sin_wasm.js no toca nada; y una franja explica cómo excluir el sitio del Modo de aislamiento, que devuelve la velocidad normal.",
+   "en": "The JavaScript copy weighs about 3 MB: it should only download in browsers without WebAssembly. cargarNucleo prepares the fallback right before instantiating gm.wasm; in a normal browser sin_wasm.js touches nothing; and a bar explains how to exclude the site from Lockdown Mode, which brings back normal speed.",
    "ok": true
   },
   {
